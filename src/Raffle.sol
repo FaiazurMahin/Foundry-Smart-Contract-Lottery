@@ -16,6 +16,11 @@ contract Raffle is VRFConsumerBaseV2Plus {
     error Raffle__SendMoreToEnterRaffle();
     error Raffle__TransferFailed();
     error Raffle__RaffleNotOpen();
+    error Raffle__UpkeepNotNeeded(
+        uint256 balance,
+        uint256 playersLength,
+        uint256 raffleState //start as open
+    );
 
     /**Type Declaration*/
     enum RaffleState {
@@ -39,6 +44,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
     /**Events */
     event RaffleEntered(address indexed player);
     event WinnerPicked(address indexed winner);
+    event RequestedRaffleWinner(uint256 indexed requestId);
 
     constructor(
         uint256 entranceFee,
@@ -73,11 +79,46 @@ contract Raffle is VRFConsumerBaseV2Plus {
         emit RaffleEntered(msg.sender);
     }
 
+    /**
+     * @dev This is the function that the Chainlink nodes will call to see
+     * if the lottery is ready to have a winner picked.
+     * The following should be true in order for upkeepNeeded to be true:
+     * 1. The time interval has passed between raffle runs
+     * 2. The lottery is open
+     * 3. The contract has ETH
+     * 4. Implicitly, your subscription has LINK
+     * @param - ignored
+     * @return upkeepNeeded - true if its time to restart hte lottery
+     * @return
+     */
+
+    function checkUpkeep(
+        // keep checking if its time to start the lottery
+        bytes memory /*checkData*/
+    ) public view returns (bool upkeepNeeded, bytes memory /*performData*/) {
+        bool timeHasPassed = ((block.timestamp - sLastTimeStamp) >= I_INTERVAL);
+        bool isLotteryOpen = sRaffleState == RaffleState.OPEN;
+        bool hasBalance = address(this).balance > 0;
+        bool hasPlayers = sPlayers.length > 0;
+
+        upkeepNeeded =
+            timeHasPassed &&
+            isLotteryOpen &&
+            hasBalance &&
+            hasPlayers;
+        return (upkeepNeeded, "");
+    }
+
     //Get Random Number, Use that number to pick a player, be automatically called after picking a winner
-    function pickWinner() external {
-        //At first, we gotta check if enough time has passed
-        if ((block.timestamp - sLastTimeStamp) > I_INTERVAL) {
-            revert();
+    function performUpkeep(bytes calldata /* performData */) external {
+        //checks
+        (bool upkeepNeeded, ) = checkUpkeep("");
+        if (!upkeepNeeded) {
+            revert Raffle__UpkeepNotNeeded(
+                address(this).balance,
+                sPlayers.length,
+                uint256(sRaffleState)
+            );
         }
 
         sRaffleState = RaffleState.CALCULATING;
@@ -96,6 +137,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
                 )
             });
         uint256 requestId = s_vrfCoordinator.requestRandomWords(request);
+        emit RequestedRaffleWinner(requestId);
     }
 
     //CEI(More Gas Efficient)
@@ -103,7 +145,6 @@ contract Raffle is VRFConsumerBaseV2Plus {
         uint256 requestId,
         uint256[] calldata randomWords
     ) internal override {
-
         //Checks - requires, conditionals etc
 
         //Effect(Internal Contract State)
@@ -125,5 +166,23 @@ contract Raffle is VRFConsumerBaseV2Plus {
     /**Getter Functions*/
     function getEntranceFee() external view returns (uint256) {
         return I_ENTRANCE_FEE;
+    }
+
+    function getRaffleState() external view returns (RaffleState) {
+        return sRaffleState;
+    }
+
+    function getPlayers(
+        uint256 indexOfPlayers
+    ) external view returns (address) {
+        return sPlayers[indexOfPlayers];
+    }
+
+    function getLastTimeStamp() external view returns(uint256){
+        return sLastTimeStamp;
+    }
+
+    function getRecentWinner() external view returns (address){
+        return sRecentWinner;
     }
 }

@@ -1,0 +1,723 @@
+Compiling 43 files with Solc 0.8.19
+Solc 0.8.19 finished in 751.39ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> src/Raffle.sol:143:9:
+    |
+143 |         uint256 requestId,
+    |         ^^^^^^^^^^^^^^^^^
+
+Analysing contracts...
+Running tests...
+
+Ran 7 tests for test/uint/RaffleTest.t.sol:RaffleTest
+[PASS] testCheckUpKeepReturnsFalseIfRaffleIsntOpen() (gas: 225117)
+[PASS] testCheckUpkeepReturnsFalseIfItHasNoBalance() (gas: 20884)
+[PASS] testDontAllowPlayersToEnterWhileRaffleIsCalculating() (gas: 229379)
+[PASS] testEnteringRaffleEmitsEvent() (gas: 69757)
+[PASS] testRaffleAddsPlayerToArrayWhenSomeoneEntersRaffle() (gas: 69594)
+[PASS] testRaffleInitInOpenState() (gas: 8044)
+[PASS] testRaffleRevertsWhenYouDontPayEnough() (gas: 11224)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 8.15ms (12.15ms CPU time)
+
+Ran 1 test suite in 8.81ms (8.15ms CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)
+script/DeployRaffle.s.sol:
+- Line (location: (source ID: 37, lines: 10..13, bytes: 314..369), hits: 0) -> "function run() public {\n        deployContract();\n    }"
+- Function "run" (location: (source ID: 37, lines: 10..13, bytes: 314..369), hits: 0) -> "function run() public {\n        deployContract();\n    }"
+- Line (location: (source ID: 37, lines: 11..12, bytes: 346..362), hits: 0) -> "deployContract()"
+- Statement (location: (source ID: 37, lines: 11..12, bytes: 346..362), hits: 0) -> "deployContract()"
+- Line (location: (source ID: 37, lines: 14..55, bytes: 375..1703), hits: 7) -> "function deployContract() public...rn (raffle, helperConfig);\n    }"
+- Function "deployContract" (location: (source ID: 37, lines: 14..55, bytes: 375..1703), hits: 7) -> "function deployContract() public...rn (raffle, helperConfig);\n    }"
+- Line (location: (source ID: 37, lines: 15..16, bytes: 449..495), hits: 7) -> "HelperConfig helperConfig = new HelperConfig()"
+- Statement (location: (source ID: 37, lines: 15..16, bytes: 449..495), hits: 7) -> "HelperConfig helperConfig = new HelperConfig()"
+- Statement (location: (source ID: 37, lines: 15..16, bytes: 477..495), hits: 7) -> "new HelperConfig()"
+- Line (location: (source ID: 37, lines: 18..19, bytes: 595..662), hits: 7) -> "HelperConfig.NetworkConfig memor...onfig = helperConfig.getConfig()"
+- Statement (location: (source ID: 37, lines: 18..19, bytes: 595..662), hits: 7) -> "HelperConfig.NetworkConfig memor...onfig = helperConfig.getConfig()"
+- Statement (location: (source ID: 37, lines: 18..19, bytes: 638..662), hits: 7) -> "helperConfig.getConfig()"
+- Line (location: (source ID: 37, lines: 20..21, bytes: 677..695), hits: 7) -> "config.subsId == 0"
+- Statement (location: (source ID: 37, lines: 20..21, bytes: 677..695), hits: 7) -> "config.subsId == 0"
+- Branch (branch: 0, path: 0) (location: (source ID: 37, lines: 20..34, bytes: 697..1177), hits: 7) -> "{\n            //create sybscript...ig.link\n            );\n        }"
+- Line (location: (source ID: 37, lines: 22..23, bytes: 745..785), hits: 7) -> "CreateSubs createSubs = new CreateSubs()"
+- Statement (location: (source ID: 37, lines: 22..23, bytes: 745..785), hits: 7) -> "CreateSubs createSubs = new CreateSubs()"
+- Statement (location: (source ID: 37, lines: 22..23, bytes: 769..785), hits: 7) -> "new CreateSubs()"
+- Line (location: (source ID: 37, lines: 23..25, bytes: 799..909), hits: 7) -> "(config.subsId, config.vrfCoordi...scription(config.vrfCoordinator)"
+- Statement (location: (source ID: 37, lines: 23..25, bytes: 799..909), hits: 7) -> "(config.subsId, config.vrfCoordi...scription(config.vrfCoordinator)"
+- Line (location: (source ID: 37, lines: 27..28, bytes: 948..1006), hits: 7) -> "FundSubscription fundSubscription = new FundSubscription()"
+- Statement (location: (source ID: 37, lines: 27..28, bytes: 948..1006), hits: 7) -> "FundSubscription fundSubscription = new FundSubscription()"
+- Statement (location: (source ID: 37, lines: 27..28, bytes: 984..1006), hits: 7) -> "new FundSubscription()"
+- Line (location: (source ID: 37, lines: 28..33, bytes: 1020..1166), hits: 7) -> "fundSubscription.fundSubscriptio...       config.link\n            )"
+- Statement (location: (source ID: 37, lines: 28..33, bytes: 1020..1166), hits: 7) -> "fundSubscription.fundSubscriptio...       config.link\n            )"
+- Line (location: (source ID: 37, lines: 35..36, bytes: 1187..1206), hits: 7) -> "vm.startBroadcast()"
+- Statement (location: (source ID: 37, lines: 35..36, bytes: 1187..1206), hits: 7) -> "vm.startBroadcast()"
+- Line (location: (source ID: 37, lines: 36..44, bytes: 1216..1440), hits: 7) -> "Raffle raffle = new Raffle(\n    ...onfig.callbackGasLimit\n        )"
+- Statement (location: (source ID: 37, lines: 36..44, bytes: 1216..1440), hits: 7) -> "Raffle raffle = new Raffle(\n    ...onfig.callbackGasLimit\n        )"
+- Statement (location: (source ID: 37, lines: 36..44, bytes: 1232..1440), hits: 7) -> "new Raffle(\n            config.e...onfig.callbackGasLimit\n        )"
+- Line (location: (source ID: 37, lines: 44..45, bytes: 1450..1468), hits: 7) -> "vm.stopBroadcast()"
+- Statement (location: (source ID: 37, lines: 44..45, bytes: 1450..1468), hits: 7) -> "vm.stopBroadcast()"
+- Line (location: (source ID: 37, lines: 46..47, bytes: 1479..1522), hits: 7) -> "AddConsumer addConsumer = new AddConsumer()"
+- Statement (location: (source ID: 37, lines: 46..47, bytes: 1479..1522), hits: 7) -> "AddConsumer addConsumer = new AddConsumer()"
+- Statement (location: (source ID: 37, lines: 46..47, bytes: 1505..1522), hits: 7) -> "new AddConsumer()"
+- Line (location: (source ID: 37, lines: 47..52, bytes: 1532..1656), hits: 7) -> "addConsumer.addConsumer(\n       ...         config.subsId\n        )"
+- Statement (location: (source ID: 37, lines: 47..52, bytes: 1532..1656), hits: 7) -> "addConsumer.addConsumer(\n       ...         config.subsId\n        )"
+- Line (location: (source ID: 37, lines: 53..54, bytes: 1667..1696), hits: 7) -> "return (raffle, helperConfig)"
+- Statement (location: (source ID: 37, lines: 53..54, bytes: 1667..1696), hits: 7) -> "return (raffle, helperConfig)"
+
+script/HelperConfig.s.sol:
+- Line (location: (source ID: 38, lines: 35..38, bytes: 1027..1118), hits: 7) -> "constructor() {\n        networkC...] = getSepoliaEthConfig();\n    }"
+- Function "constructor" (location: (source ID: 38, lines: 35..38, bytes: 1027..1118), hits: 7) -> "constructor() {\n        networkC...] = getSepoliaEthConfig();\n    }"
+- Line (location: (source ID: 38, lines: 36..37, bytes: 1051..1111), hits: 7) -> "networkConfigs[ETH_SEPOLIA_CHAIN_ID] = getSepoliaEthConfig()"
+- Statement (location: (source ID: 38, lines: 36..37, bytes: 1051..1111), hits: 7) -> "networkConfigs[ETH_SEPOLIA_CHAIN_ID] = getSepoliaEthConfig()"
+- Line (location: (source ID: 38, lines: 39..50, bytes: 1124..1514), hits: 0) -> "function getConfigByChainId(\n   ...nvalidChainId();\n        }\n    }"
+- Function "getConfigByChainId" (location: (source ID: 38, lines: 39..50, bytes: 1124..1514), hits: 0) -> "function getConfigByChainId(\n   ...nvalidChainId();\n        }\n    }"
+- Line (location: (source ID: 38, lines: 42..43, bytes: 1235..1287), hits: 14) -> "networkConfigs[chainId].vrfCoordinator != address(0)"
+- Statement (location: (source ID: 38, lines: 42..43, bytes: 1235..1287), hits: 14) -> "networkConfigs[chainId].vrfCoordinator != address(0)"
+- Branch (branch: 0, path: 0) (location: (source ID: 38, lines: 42..45, bytes: 1289..1344), hits: 0) -> "{\n            return networkConfigs[chainId];\n        }"
+- Branch (branch: 0, path: 1) (location: (source ID: 38, lines: 42..49, bytes: 1231..1508), hits: 0) -> "if (networkConfigs[chainId].vrfC...fig__InvalidChainId();\n        }"
+- Line (location: (source ID: 38, lines: 43..44, bytes: 1303..1333), hits: 0) -> "return networkConfigs[chainId]"
+- Statement (location: (source ID: 38, lines: 43..44, bytes: 1303..1333), hits: 0) -> "return networkConfigs[chainId]"
+- Line (location: (source ID: 38, lines: 44..45, bytes: 1354..1379), hits: 14) -> "chainId == LOCAL_CHAIN_ID"
+- Statement (location: (source ID: 38, lines: 44..45, bytes: 1354..1379), hits: 14) -> "chainId == LOCAL_CHAIN_ID"
+- Branch (branch: 1, path: 0) (location: (source ID: 38, lines: 44..47, bytes: 1381..1440), hits: 14) -> "{\n            return getOrCreateAnvilEthConfig();\n        }"
+- Branch (branch: 1, path: 1) (location: (source ID: 38, lines: 44..49, bytes: 1350..1508), hits: 0) -> "if (chainId == LOCAL_CHAIN_ID) {...fig__InvalidChainId();\n        }"
+- Line (location: (source ID: 38, lines: 45..46, bytes: 1395..1429), hits: 14) -> "return getOrCreateAnvilEthConfig()"
+- Statement (location: (source ID: 38, lines: 45..46, bytes: 1395..1429), hits: 14) -> "return getOrCreateAnvilEthConfig()"
+- Statement (location: (source ID: 38, lines: 45..46, bytes: 1402..1429), hits: 14) -> "getOrCreateAnvilEthConfig()"
+- Line (location: (source ID: 38, lines: 47..48, bytes: 1460..1497), hits: 0) -> "revert HelperConfig__InvalidChainId()"
+- Statement (location: (source ID: 38, lines: 47..48, bytes: 1460..1497), hits: 0) -> "revert HelperConfig__InvalidChainId()"
+- Line (location: (source ID: 38, lines: 51..63, bytes: 1520..2119), hits: 7) -> "function getSepoliaEthConfig() p...78b4624789\n            });\n    }"
+- Function "getSepoliaEthConfig" (location: (source ID: 38, lines: 51..63, bytes: 1520..2119), hits: 7) -> "function getSepoliaEthConfig() p...78b4624789\n            });\n    }"
+- Line (location: (source ID: 38, lines: 52..62, bytes: 1604..2112), hits: 7) -> "return\n            NetworkConfig...D7836e478b4624789\n            })"
+- Statement (location: (source ID: 38, lines: 52..62, bytes: 1604..2112), hits: 7) -> "return\n            NetworkConfig...D7836e478b4624789\n            })"
+- Line (location: (source ID: 38, lines: 64..67, bytes: 2125..2241), hits: 14) -> "function getConfig() public retu...gByChainId(block.chainid);\n    }"
+- Function "getConfig" (location: (source ID: 38, lines: 64..67, bytes: 2125..2241), hits: 14) -> "function getConfig() public retu...gByChainId(block.chainid);\n    }"
+- Line (location: (source ID: 38, lines: 65..66, bytes: 2194..2234), hits: 14) -> "return getConfigByChainId(block.chainid)"
+- Statement (location: (source ID: 38, lines: 65..66, bytes: 2194..2234), hits: 14) -> "return getConfigByChainId(block.chainid)"
+- Statement (location: (source ID: 38, lines: 65..66, bytes: 2201..2234), hits: 14) -> "getConfigByChainId(block.chainid)"
+- Line (location: (source ID: 38, lines: 68..95, bytes: 2247..3277), hits: 0) -> "function getOrCreateAnvilEthConf...return localNetworkConfig;\n    }"
+- Function "getOrCreateAnvilEthConfig" (location: (source ID: 38, lines: 68..95, bytes: 2247..3277), hits: 0) -> "function getOrCreateAnvilEthConf...return localNetworkConfig;\n    }"
+- Line (location: (source ID: 38, lines: 70..71, bytes: 2394..2441), hits: 14) -> "localNetworkConfig.vrfCoordinator != address(0)"
+- Statement (location: (source ID: 38, lines: 70..71, bytes: 2394..2441), hits: 14) -> "localNetworkConfig.vrfCoordinator != address(0)"
+- Branch (branch: 2, path: 0) (location: (source ID: 38, lines: 70..73, bytes: 2443..2493), hits: 7) -> "{\n            return localNetworkConfig;\n        }"
+- Line (location: (source ID: 38, lines: 71..72, bytes: 2457..2482), hits: 7) -> "return localNetworkConfig"
+- Statement (location: (source ID: 38, lines: 71..72, bytes: 2457..2482), hits: 7) -> "return localNetworkConfig"
+- Line (location: (source ID: 38, lines: 75..76, bytes: 2535..2554), hits: 7) -> "vm.startBroadcast()"
+- Statement (location: (source ID: 38, lines: 75..76, bytes: 2535..2554), hits: 7) -> "vm.startBroadcast()"
+- Line (location: (source ID: 38, lines: 76..81, bytes: 2564..2731), hits: 7) -> "VRFCoordinatorV2_5Mock vrfCoordi...    mockWeiPerUnitLink\n        )"
+- Statement (location: (source ID: 38, lines: 76..81, bytes: 2564..2731), hits: 7) -> "VRFCoordinatorV2_5Mock vrfCoordi...    mockWeiPerUnitLink\n        )"
+- Statement (location: (source ID: 38, lines: 76..81, bytes: 2608..2731), hits: 7) -> "new VRFCoordinatorV2_5Mock(\n    ...    mockWeiPerUnitLink\n        )"
+- Line (location: (source ID: 38, lines: 81..82, bytes: 2741..2778), hits: 7) -> "LinkToken linkToken = new LinkToken()"
+- Statement (location: (source ID: 38, lines: 81..82, bytes: 2741..2778), hits: 7) -> "LinkToken linkToken = new LinkToken()"
+- Statement (location: (source ID: 38, lines: 81..82, bytes: 2763..2778), hits: 7) -> "new LinkToken()"
+- Line (location: (source ID: 38, lines: 82..83, bytes: 2788..2806), hits: 7) -> "vm.stopBroadcast()"
+- Statement (location: (source ID: 38, lines: 82..83, bytes: 2788..2806), hits: 7) -> "vm.stopBroadcast()"
+- Line (location: (source ID: 38, lines: 84..93, bytes: 2817..3235), hits: 7) -> "localNetworkConfig = NetworkConf...k: address(linkToken)\n        })"
+- Statement (location: (source ID: 38, lines: 84..93, bytes: 2817..3235), hits: 7) -> "localNetworkConfig = NetworkConf...k: address(linkToken)\n        })"
+- Line (location: (source ID: 38, lines: 93..94, bytes: 3245..3270), hits: 7) -> "return localNetworkConfig"
+- Statement (location: (source ID: 38, lines: 93..94, bytes: 3245..3270), hits: 7) -> "return localNetworkConfig"
+
+script/Interactions.s.sol:
+- Line (location: (source ID: 39, lines: 11..19, bytes: 441..788), hits: 0) -> "function createSubscriptionUsing...     //create subscription\n    }"
+- Function "createSubscriptionUsingConfig" (location: (source ID: 39, lines: 11..19, bytes: 441..788), hits: 0) -> "function createSubscriptionUsing...     //create subscription\n    }"
+- Line (location: (source ID: 39, lines: 12..13, bytes: 526..572), hits: 0) -> "HelperConfig helperConfig = new HelperConfig()"
+- Statement (location: (source ID: 39, lines: 12..13, bytes: 526..572), hits: 0) -> "HelperConfig helperConfig = new HelperConfig()"
+- Statement (location: (source ID: 39, lines: 12..13, bytes: 554..572), hits: 0) -> "new HelperConfig()"
+- Line (location: (source ID: 39, lines: 13..14, bytes: 582..646), hits: 0) -> "address vrfCoordinator = helperConfig.getConfig().vrfCoordinator"
+- Statement (location: (source ID: 39, lines: 13..14, bytes: 582..646), hits: 0) -> "address vrfCoordinator = helperConfig.getConfig().vrfCoordinator"
+- Line (location: (source ID: 39, lines: 14..15, bytes: 656..710), hits: 0) -> "(uint256 subId, ) = createSubscription(vrfCoordinator)"
+- Statement (location: (source ID: 39, lines: 14..15, bytes: 656..710), hits: 0) -> "(uint256 subId, ) = createSubscription(vrfCoordinator)"
+- Statement (location: (source ID: 39, lines: 14..15, bytes: 676..710), hits: 0) -> "createSubscription(vrfCoordinator)"
+- Line (location: (source ID: 39, lines: 15..16, bytes: 720..750), hits: 0) -> "return (subId, vrfCoordinator)"
+- Statement (location: (source ID: 39, lines: 15..16, bytes: 720..750), hits: 0) -> "return (subId, vrfCoordinator)"
+- Line (location: (source ID: 39, lines: 20..34, bytes: 794..1333), hits: 7) -> "function createSubscription(\n   ...n (subId, vrfCoordinator);\n    }"
+- Function "createSubscription" (location: (source ID: 39, lines: 20..34, bytes: 794..1333), hits: 7) -> "function createSubscription(\n   ...n (subId, vrfCoordinator);\n    }"
+- Line (location: (source ID: 39, lines: 23..24, bytes: 904..968), hits: 7) -> "console.log(\"Creating subscription on chain id:\", block.chainid)"
+- Statement (location: (source ID: 39, lines: 23..24, bytes: 904..968), hits: 7) -> "console.log(\"Creating subscription on chain id:\", block.chainid)"
+- Line (location: (source ID: 39, lines: 24..25, bytes: 978..997), hits: 7) -> "vm.startBroadcast()"
+- Statement (location: (source ID: 39, lines: 24..25, bytes: 978..997), hits: 7) -> "vm.startBroadcast()"
+- Line (location: (source ID: 39, lines: 25..27, bytes: 1007..1095), hits: 7) -> "uint256 subId = VRFCoordinatorV2...           .createSubscription()"
+- Statement (location: (source ID: 39, lines: 25..27, bytes: 1007..1095), hits: 7) -> "uint256 subId = VRFCoordinatorV2...           .createSubscription()"
+- Statement (location: (source ID: 39, lines: 25..27, bytes: 1023..1095), hits: 7) -> "VRFCoordinatorV2_5Mock(vrfCoordi...           .createSubscription()"
+- Line (location: (source ID: 39, lines: 27..28, bytes: 1105..1123), hits: 7) -> "vm.stopBroadcast()"
+- Statement (location: (source ID: 39, lines: 27..28, bytes: 1105..1123), hits: 7) -> "vm.stopBroadcast()"
+- Line (location: (source ID: 39, lines: 28..29, bytes: 1133..1179), hits: 7) -> "console.log(\"Your subscription Id is:\", subId)"
+- Statement (location: (source ID: 39, lines: 28..29, bytes: 1133..1179), hits: 7) -> "console.log(\"Your subscription Id is:\", subId)"
+- Line (location: (source ID: 39, lines: 29..32, bytes: 1189..1286), hits: 7) -> "console.log(\n            \"Please...ur HelperConfig.s.sol\"\n        )"
+- Statement (location: (source ID: 39, lines: 29..32, bytes: 1189..1286), hits: 7) -> "console.log(\n            \"Please...ur HelperConfig.s.sol\"\n        )"
+- Line (location: (source ID: 39, lines: 32..33, bytes: 1296..1326), hits: 7) -> "return (subId, vrfCoordinator)"
+- Statement (location: (source ID: 39, lines: 32..33, bytes: 1296..1326), hits: 7) -> "return (subId, vrfCoordinator)"
+- Line (location: (source ID: 39, lines: 35..38, bytes: 1339..1409), hits: 0) -> "function run() public {\n        ...SubscriptionUsingConfig();\n    }"
+- Function "run.0" (location: (source ID: 39, lines: 35..38, bytes: 1339..1409), hits: 0) -> "function run() public {\n        ...SubscriptionUsingConfig();\n    }"
+- Line (location: (source ID: 39, lines: 36..37, bytes: 1371..1402), hits: 0) -> "createSubscriptionUsingConfig()"
+- Statement (location: (source ID: 39, lines: 36..37, bytes: 1371..1402), hits: 0) -> "createSubscriptionUsingConfig()"
+- Line (location: (source ID: 39, lines: 43..50, bytes: 1531..1909), hits: 0) -> "function fundSubcscriptionUsingC...ubscriptionId, linkToken);\n    }"
+- Function "fundSubcscriptionUsingConfig" (location: (source ID: 39, lines: 43..50, bytes: 1531..1909), hits: 0) -> "function fundSubcscriptionUsingC...ubscriptionId, linkToken);\n    }"
+- Line (location: (source ID: 39, lines: 44..45, bytes: 1588..1634), hits: 0) -> "HelperConfig helperConfig = new HelperConfig()"
+- Statement (location: (source ID: 39, lines: 44..45, bytes: 1588..1634), hits: 0) -> "HelperConfig helperConfig = new HelperConfig()"
+- Statement (location: (source ID: 39, lines: 44..45, bytes: 1616..1634), hits: 0) -> "new HelperConfig()"
+- Line (location: (source ID: 39, lines: 45..46, bytes: 1644..1708), hits: 0) -> "address vrfCoordinator = helperConfig.getConfig().vrfCoordinator"
+- Statement (location: (source ID: 39, lines: 45..46, bytes: 1644..1708), hits: 0) -> "address vrfCoordinator = helperConfig.getConfig().vrfCoordinator"
+- Line (location: (source ID: 39, lines: 46..47, bytes: 1718..1774), hits: 0) -> "uint256 subscriptionId = helperConfig.getConfig().subsId"
+- Statement (location: (source ID: 39, lines: 46..47, bytes: 1718..1774), hits: 0) -> "uint256 subscriptionId = helperConfig.getConfig().subsId"
+- Line (location: (source ID: 39, lines: 47..48, bytes: 1784..1833), hits: 0) -> "address linkToken = helperConfig.getConfig().link"
+- Statement (location: (source ID: 39, lines: 47..48, bytes: 1784..1833), hits: 0) -> "address linkToken = helperConfig.getConfig().link"
+- Line (location: (source ID: 39, lines: 48..49, bytes: 1843..1902), hits: 0) -> "fundSubscription(vrfCoordinator, subscriptionId, linkToken)"
+- Statement (location: (source ID: 39, lines: 48..49, bytes: 1843..1902), hits: 0) -> "fundSubscription(vrfCoordinator, subscriptionId, linkToken)"
+- Line (location: (source ID: 39, lines: 51..77, bytes: 1915..2747), hits: 7) -> "function fundSubscription(\n     ...stopBroadcast();\n        }\n    }"
+- Function "fundSubscription" (location: (source ID: 39, lines: 51..77, bytes: 1915..2747), hits: 7) -> "function fundSubscription(\n     ...stopBroadcast();\n        }\n    }"
+- Line (location: (source ID: 39, lines: 56..57, bytes: 2055..2108), hits: 7) -> "console.log(\"Funding Sunscription: \", subscriptionId)"
+- Statement (location: (source ID: 39, lines: 56..57, bytes: 2055..2108), hits: 7) -> "console.log(\"Funding Sunscription: \", subscriptionId)"
+- Line (location: (source ID: 39, lines: 57..58, bytes: 2118..2171), hits: 7) -> "console.log(\"Using vrfCoordinator: \", vrfCoordinator)"
+- Statement (location: (source ID: 39, lines: 57..58, bytes: 2118..2171), hits: 7) -> "console.log(\"Using vrfCoordinator: \", vrfCoordinator)"
+- Line (location: (source ID: 39, lines: 58..59, bytes: 2181..2222), hits: 7) -> "console.log(\"On ChainId:\", block.chainid)"
+- Statement (location: (source ID: 39, lines: 58..59, bytes: 2181..2222), hits: 7) -> "console.log(\"On ChainId:\", block.chainid)"
+- Line (location: (source ID: 39, lines: 60..61, bytes: 2237..2268), hits: 7) -> "block.chainid == LOCAL_CHAIN_ID"
+- Statement (location: (source ID: 39, lines: 60..61, bytes: 2237..2268), hits: 7) -> "block.chainid == LOCAL_CHAIN_ID"
+- Branch (branch: 0, path: 0) (location: (source ID: 39, lines: 60..68, bytes: 2270..2490), hits: 7) -> "{\n            vm.startBroadcast(...   vm.stopBroadcast();\n        }"
+- Branch (branch: 0, path: 1) (location: (source ID: 39, lines: 60..76, bytes: 2233..2741), hits: 0) -> "if (block.chainid == LOCAL_CHAIN...   vm.stopBroadcast();\n        }"
+- Line (location: (source ID: 39, lines: 61..62, bytes: 2284..2303), hits: 7) -> "vm.startBroadcast()"
+- Statement (location: (source ID: 39, lines: 61..62, bytes: 2284..2303), hits: 7) -> "vm.startBroadcast()"
+- Line (location: (source ID: 39, lines: 62..66, bytes: 2317..2447), hits: 7) -> "VRFCoordinatorV2_5Mock(vrfCoordi...       FUND_AMOUNT\n            )"
+- Statement (location: (source ID: 39, lines: 62..66, bytes: 2317..2447), hits: 7) -> "VRFCoordinatorV2_5Mock(vrfCoordi...       FUND_AMOUNT\n            )"
+- Line (location: (source ID: 39, lines: 66..67, bytes: 2461..2479), hits: 7) -> "vm.stopBroadcast()"
+- Statement (location: (source ID: 39, lines: 66..67, bytes: 2461..2479), hits: 7) -> "vm.stopBroadcast()"
+- Line (location: (source ID: 39, lines: 68..69, bytes: 2510..2529), hits: 0) -> "vm.startBroadcast()"
+- Statement (location: (source ID: 39, lines: 68..69, bytes: 2510..2529), hits: 0) -> "vm.startBroadcast()"
+- Line (location: (source ID: 39, lines: 69..74, bytes: 2543..2698), hits: 0) -> "LinkToken(linkToken).transferAnd...de(subscriptionId)\n            )"
+- Statement (location: (source ID: 39, lines: 69..74, bytes: 2543..2698), hits: 0) -> "LinkToken(linkToken).transferAnd...de(subscriptionId)\n            )"
+- Line (location: (source ID: 39, lines: 74..75, bytes: 2712..2730), hits: 0) -> "vm.stopBroadcast()"
+- Statement (location: (source ID: 39, lines: 74..75, bytes: 2712..2730), hits: 0) -> "vm.stopBroadcast()"
+- Line (location: (source ID: 39, lines: 78..81, bytes: 2753..2822), hits: 0) -> "function run() public {\n        ...ubcscriptionUsingConfig();\n    }"
+- Function "run.1" (location: (source ID: 39, lines: 78..81, bytes: 2753..2822), hits: 0) -> "function run() public {\n        ...ubcscriptionUsingConfig();\n    }"
+- Line (location: (source ID: 39, lines: 79..80, bytes: 2785..2815), hits: 0) -> "fundSubcscriptionUsingConfig()"
+- Statement (location: (source ID: 39, lines: 79..80, bytes: 2785..2815), hits: 0) -> "fundSubcscriptionUsingConfig()"
+- Line (location: (source ID: 39, lines: 84..90, bytes: 2863..3192), hits: 0) -> "function addConsumerUsingConfig(...d, vrfCoordinator, subId);\n    }"
+- Function "addConsumerUsingConfig" (location: (source ID: 39, lines: 84..90, bytes: 2863..3192), hits: 0) -> "function addConsumerUsingConfig(...d, vrfCoordinator, subId);\n    }"
+- Line (location: (source ID: 39, lines: 85..86, bytes: 2942..2988), hits: 0) -> "HelperConfig helperConfig = new HelperConfig()"
+- Statement (location: (source ID: 39, lines: 85..86, bytes: 2942..2988), hits: 0) -> "HelperConfig helperConfig = new HelperConfig()"
+- Statement (location: (source ID: 39, lines: 85..86, bytes: 2970..2988), hits: 0) -> "new HelperConfig()"
+- Line (location: (source ID: 39, lines: 86..87, bytes: 2998..3045), hits: 0) -> "uint256 subId = helperConfig.getConfig().subsId"
+- Statement (location: (source ID: 39, lines: 86..87, bytes: 2998..3045), hits: 0) -> "uint256 subId = helperConfig.getConfig().subsId"
+- Line (location: (source ID: 39, lines: 87..88, bytes: 3055..3119), hits: 0) -> "address vrfCoordinator = helperConfig.getConfig().vrfCoordinator"
+- Statement (location: (source ID: 39, lines: 87..88, bytes: 3055..3119), hits: 0) -> "address vrfCoordinator = helperConfig.getConfig().vrfCoordinator"
+- Line (location: (source ID: 39, lines: 88..89, bytes: 3129..3185), hits: 0) -> "addConsumer(mostRecentlyDeployed, vrfCoordinator, subId)"
+- Statement (location: (source ID: 39, lines: 88..89, bytes: 3129..3185), hits: 0) -> "addConsumer(mostRecentlyDeployed, vrfCoordinator, subId)"
+- Line (location: (source ID: 39, lines: 91..107, bytes: 3198..3692), hits: 7) -> "function addConsumer(\n        ad...       vm.stopBroadcast();\n    }"
+- Function "addConsumer" (location: (source ID: 39, lines: 91..107, bytes: 3198..3692), hits: 7) -> "function addConsumer(\n        ad...       vm.stopBroadcast();\n    }"
+- Line (location: (source ID: 39, lines: 96..97, bytes: 3333..3394), hits: 7) -> "console.log(\"Adding consumer contract: \", contractToAddtoVrf)"
+- Statement (location: (source ID: 39, lines: 96..97, bytes: 3333..3394), hits: 7) -> "console.log(\"Adding consumer contract: \", contractToAddtoVrf)"
+- Line (location: (source ID: 39, lines: 97..98, bytes: 3404..3454), hits: 7) -> "console.log(\"To vrfCoordinator: \", vrfCoordinator)"
+- Statement (location: (source ID: 39, lines: 97..98, bytes: 3404..3454), hits: 7) -> "console.log(\"To vrfCoordinator: \", vrfCoordinator)"
+- Line (location: (source ID: 39, lines: 98..99, bytes: 3464..3506), hits: 7) -> "console.log(\"On ChainId: \", block.chainid)"
+- Statement (location: (source ID: 39, lines: 98..99, bytes: 3464..3506), hits: 7) -> "console.log(\"On ChainId: \", block.chainid)"
+- Line (location: (source ID: 39, lines: 100..101, bytes: 3517..3536), hits: 7) -> "vm.startBroadcast()"
+- Statement (location: (source ID: 39, lines: 100..101, bytes: 3517..3536), hits: 7) -> "vm.startBroadcast()"
+- Line (location: (source ID: 39, lines: 101..105, bytes: 3546..3657), hits: 7) -> "VRFCoordinatorV2_5Mock(vrfCoordi...    contractToAddtoVrf\n        )"
+- Statement (location: (source ID: 39, lines: 101..105, bytes: 3546..3657), hits: 7) -> "VRFCoordinatorV2_5Mock(vrfCoordi...    contractToAddtoVrf\n        )"
+- Line (location: (source ID: 39, lines: 105..106, bytes: 3667..3685), hits: 7) -> "vm.stopBroadcast()"
+- Statement (location: (source ID: 39, lines: 105..106, bytes: 3667..3685), hits: 7) -> "vm.stopBroadcast()"
+- Line (location: (source ID: 39, lines: 108..115, bytes: 3698..3919), hits: 0) -> "function run() public {\n        ...fig(mostRecentlyDeployed);\n    }"
+- Function "run.2" (location: (source ID: 39, lines: 108..115, bytes: 3698..3919), hits: 0) -> "function run() public {\n        ...fig(mostRecentlyDeployed);\n    }"
+- Line (location: (source ID: 39, lines: 109..113, bytes: 3730..3858), hits: 0) -> "address mostRecentlyDeployed = D...         block.chainid\n        )"
+- Statement (location: (source ID: 39, lines: 109..113, bytes: 3730..3858), hits: 0) -> "address mostRecentlyDeployed = D...         block.chainid\n        )"
+- Statement (location: (source ID: 39, lines: 109..113, bytes: 3761..3858), hits: 0) -> "DevOpsTools.get_most_recent_depl...         block.chainid\n        )"
+- Line (location: (source ID: 39, lines: 113..114, bytes: 3868..3912), hits: 0) -> "addConsumerUsingConfig(mostRecentlyDeployed)"
+- Statement (location: (source ID: 39, lines: 113..114, bytes: 3868..3912), hits: 0) -> "addConsumerUsingConfig(mostRecentlyDeployed)"
+
+src/Raffle.sol:
+- Line (location: (source ID: 40, lines: 48..67, bytes: 1476..2064), hits: 7) -> "constructor(\n        uint256 ent...meStamp = block.timestamp;\n    }"
+- Function "constructor" (location: (source ID: 40, lines: 48..67, bytes: 1476..2064), hits: 7) -> "constructor(\n        uint256 ent...meStamp = block.timestamp;\n    }"
+- Line (location: (source ID: 40, lines: 57..58, bytes: 1749..1777), hits: 7) -> "I_ENTRANCE_FEE = entranceFee"
+- Statement (location: (source ID: 40, lines: 57..58, bytes: 1749..1777), hits: 7) -> "I_ENTRANCE_FEE = entranceFee"
+- Line (location: (source ID: 40, lines: 59..60, bytes: 1841..1862), hits: 7) -> "I_INTERVAL = interval"
+- Statement (location: (source ID: 40, lines: 59..60, bytes: 1841..1862), hits: 7) -> "I_INTERVAL = interval"
+- Line (location: (source ID: 40, lines: 60..61, bytes: 1872..1891), hits: 7) -> "I_KEYHASH = gasLane"
+- Statement (location: (source ID: 40, lines: 60..61, bytes: 1872..1891), hits: 7) -> "I_KEYHASH = gasLane"
+- Line (location: (source ID: 40, lines: 61..62, bytes: 1901..1926), hits: 7) -> "I_SUBSCRIPTIONID = subsId"
+- Statement (location: (source ID: 40, lines: 61..62, bytes: 1901..1926), hits: 7) -> "I_SUBSCRIPTIONID = subsId"
+- Line (location: (source ID: 40, lines: 62..63, bytes: 1936..1973), hits: 7) -> "I_CALLBACKGASLIMIT = callbackGasLimit"
+- Statement (location: (source ID: 40, lines: 62..63, bytes: 1936..1973), hits: 7) -> "I_CALLBACKGASLIMIT = callbackGasLimit"
+- Line (location: (source ID: 40, lines: 64..65, bytes: 1984..2015), hits: 7) -> "sRaffleState = RaffleState.OPEN"
+- Statement (location: (source ID: 40, lines: 64..65, bytes: 1984..2015), hits: 7) -> "sRaffleState = RaffleState.OPEN"
+- Line (location: (source ID: 40, lines: 65..66, bytes: 2025..2057), hits: 7) -> "sLastTimeStamp = block.timestamp"
+- Statement (location: (source ID: 40, lines: 65..66, bytes: 2025..2057), hits: 7) -> "sLastTimeStamp = block.timestamp"
+- Line (location: (source ID: 40, lines: 68..80, bytes: 2070..2505), hits: 6) -> "function enterRaffle() external ...RaffleEntered(msg.sender);\n    }"
+- Function "enterRaffle" (location: (source ID: 40, lines: 68..80, bytes: 2070..2505), hits: 6) -> "function enterRaffle() external ...RaffleEntered(msg.sender);\n    }"
+- Line (location: (source ID: 40, lines: 70..71, bytes: 2221..2247), hits: 6) -> "msg.value < I_ENTRANCE_FEE"
+- Statement (location: (source ID: 40, lines: 70..71, bytes: 2221..2247), hits: 6) -> "msg.value < I_ENTRANCE_FEE"
+- Branch (branch: 0, path: 0) (location: (source ID: 40, lines: 70..73, bytes: 2249..2312), hits: 1) -> "{\n            revert Raffle__SendMoreToEnterRaffle();\n        }"
+- Line (location: (source ID: 40, lines: 71..72, bytes: 2263..2301), hits: 1) -> "revert Raffle__SendMoreToEnterRaffle()"
+- Statement (location: (source ID: 40, lines: 71..72, bytes: 2263..2301), hits: 1) -> "revert Raffle__SendMoreToEnterRaffle()"
+- Line (location: (source ID: 40, lines: 73..74, bytes: 2325..2357), hits: 5) -> "sRaffleState != RaffleState.OPEN"
+- Statement (location: (source ID: 40, lines: 73..74, bytes: 2325..2357), hits: 5) -> "sRaffleState != RaffleState.OPEN"
+- Branch (branch: 1, path: 0) (location: (source ID: 40, lines: 73..76, bytes: 2359..2414), hits: 1) -> "{\n            revert Raffle__RaffleNotOpen();\n        }"
+- Line (location: (source ID: 40, lines: 74..75, bytes: 2373..2403), hits: 1) -> "revert Raffle__RaffleNotOpen()"
+- Statement (location: (source ID: 40, lines: 74..75, bytes: 2373..2403), hits: 1) -> "revert Raffle__RaffleNotOpen()"
+- Line (location: (source ID: 40, lines: 76..77, bytes: 2423..2457), hits: 4) -> "sPlayers.push(payable(msg.sender))"
+- Statement (location: (source ID: 40, lines: 76..77, bytes: 2423..2457), hits: 4) -> "sPlayers.push(payable(msg.sender))"
+- Line (location: (source ID: 40, lines: 78..79, bytes: 2468..2498), hits: 4) -> "emit RaffleEntered(msg.sender)"
+- Statement (location: (source ID: 40, lines: 78..79, bytes: 2468..2498), hits: 4) -> "emit RaffleEntered(msg.sender)"
+- Line (location: (source ID: 40, lines: 94..110, bytes: 3011..3620), hits: 2) -> "function checkUpkeep(\n        //...return (upkeepNeeded, \"\");\n    }"
+- Function "checkUpkeep" (location: (source ID: 40, lines: 94..110, bytes: 3011..3620), hits: 2) -> "function checkUpkeep(\n        //...return (upkeepNeeded, \"\");\n    }"
+- Line (location: (source ID: 40, lines: 98..99, bytes: 3212..3283), hits: 4) -> "bool timeHasPassed = ((block.tim...- sLastTimeStamp) >= I_INTERVAL)"
+- Statement (location: (source ID: 40, lines: 98..99, bytes: 3212..3283), hits: 4) -> "bool timeHasPassed = ((block.tim...- sLastTimeStamp) >= I_INTERVAL)"
+- Line (location: (source ID: 40, lines: 99..100, bytes: 3293..3346), hits: 4) -> "bool isLotteryOpen = sRaffleState == RaffleState.OPEN"
+- Statement (location: (source ID: 40, lines: 99..100, bytes: 3293..3346), hits: 4) -> "bool isLotteryOpen = sRaffleState == RaffleState.OPEN"
+- Statement (location: (source ID: 40, lines: 99..100, bytes: 3314..3346), hits: 4) -> "sRaffleState == RaffleState.OPEN"
+- Line (location: (source ID: 40, lines: 100..101, bytes: 3356..3399), hits: 4) -> "bool hasBalance = address(this).balance > 0"
+- Statement (location: (source ID: 40, lines: 100..101, bytes: 3356..3399), hits: 4) -> "bool hasBalance = address(this).balance > 0"
+- Statement (location: (source ID: 40, lines: 100..101, bytes: 3374..3399), hits: 4) -> "address(this).balance > 0"
+- Line (location: (source ID: 40, lines: 101..102, bytes: 3409..3446), hits: 4) -> "bool hasPlayers = sPlayers.length > 0"
+- Statement (location: (source ID: 40, lines: 101..102, bytes: 3409..3446), hits: 4) -> "bool hasPlayers = sPlayers.length > 0"
+- Statement (location: (source ID: 40, lines: 101..102, bytes: 3427..3446), hits: 4) -> "sPlayers.length > 0"
+- Line (location: (source ID: 40, lines: 103..108, bytes: 3457..3578), hits: 4) -> "upkeepNeeded =\n            timeH...alance &&\n            hasPlayers"
+- Statement (location: (source ID: 40, lines: 103..108, bytes: 3457..3578), hits: 4) -> "upkeepNeeded =\n            timeH...alance &&\n            hasPlayers"
+- Line (location: (source ID: 40, lines: 108..109, bytes: 3588..3613), hits: 4) -> "return (upkeepNeeded, \"\")"
+- Statement (location: (source ID: 40, lines: 108..109, bytes: 3588..3613), hits: 4) -> "return (upkeepNeeded, \"\")"
+- Line (location: (source ID: 40, lines: 112..140, bytes: 3732..4895), hits: 2) -> "function performUpkeep(bytes cal...questRandomWords(request);\n    }"
+- Function "performUpkeep" (location: (source ID: 40, lines: 112..140, bytes: 3732..4895), hits: 2) -> "function performUpkeep(bytes cal...questRandomWords(request);\n    }"
+- Line (location: (source ID: 40, lines: 114..115, bytes: 3825..3864), hits: 2) -> "(bool upkeepNeeded, ) = checkUpkeep(\"\")"
+- Statement (location: (source ID: 40, lines: 114..115, bytes: 3825..3864), hits: 2) -> "(bool upkeepNeeded, ) = checkUpkeep(\"\")"
+- Statement (location: (source ID: 40, lines: 114..115, bytes: 3849..3864), hits: 2) -> "checkUpkeep(\"\")"
+- Line (location: (source ID: 40, lines: 115..116, bytes: 3878..3891), hits: 2) -> "!upkeepNeeded"
+- Statement (location: (source ID: 40, lines: 115..116, bytes: 3878..3891), hits: 2) -> "!upkeepNeeded"
+- Branch (branch: 2, path: 0) (location: (source ID: 40, lines: 115..122, bytes: 3893..4073), hits: 0) -> "{\n            revert Raffle__Upk...eState)\n            );\n        }"
+- Line (location: (source ID: 40, lines: 116..121, bytes: 3907..4062), hits: 0) -> "revert Raffle__UpkeepNotNeeded(\n...t256(sRaffleState)\n            )"
+- Statement (location: (source ID: 40, lines: 116..121, bytes: 3907..4062), hits: 0) -> "revert Raffle__UpkeepNotNeeded(\n...t256(sRaffleState)\n            )"
+- Line (location: (source ID: 40, lines: 123..124, bytes: 4083..4121), hits: 2) -> "sRaffleState = RaffleState.CALCULATING"
+- Statement (location: (source ID: 40, lines: 123..124, bytes: 4083..4121), hits: 2) -> "sRaffleState = RaffleState.CALCULATING"
+- Line (location: (source ID: 40, lines: 126..138, bytes: 4212..4834), hits: 2) -> "VRFV2PlusClient.RandomWordsReque...                )\n            })"
+- Statement (location: (source ID: 40, lines: 126..138, bytes: 4212..4834), hits: 2) -> "VRFV2PlusClient.RandomWordsReque...                )\n            })"
+- Statement (location: (source ID: 40, lines: 126..138, bytes: 4264..4834), hits: 2) -> "VRFV2PlusClient\n            .Ran...                )\n            })"
+- Line (location: (source ID: 40, lines: 138..139, bytes: 4844..4888), hits: 2) -> "s_vrfCoordinator.requestRandomWords(request)"
+- Statement (location: (source ID: 40, lines: 138..139, bytes: 4844..4888), hits: 2) -> "s_vrfCoordinator.requestRandomWords(request)"
+- Line (location: (source ID: 40, lines: 142..163, bytes: 4931..5718), hits: 0) -> "function fulfillRandomWords(\n   ...ransferFailed();\n        }\n    }"
+- Function "fulfillRandomWords" (location: (source ID: 40, lines: 142..163, bytes: 4931..5718), hits: 0) -> "function fulfillRandomWords(\n   ...ransferFailed();\n        }\n    }"
+- Line (location: (source ID: 40, lines: 149..150, bytes: 5149..5205), hits: 0) -> "uint256 indexOfWinner = randomWords[0] % sPlayers.length"
+- Statement (location: (source ID: 40, lines: 149..150, bytes: 5149..5205), hits: 0) -> "uint256 indexOfWinner = randomWords[0] % sPlayers.length"
+- Statement (location: (source ID: 40, lines: 149..150, bytes: 5173..5205), hits: 0) -> "randomWords[0] % sPlayers.length"
+- Line (location: (source ID: 40, lines: 150..151, bytes: 5215..5269), hits: 0) -> "address payable recentWinner = sPlayers[indexOfWinner]"
+- Statement (location: (source ID: 40, lines: 150..151, bytes: 5215..5269), hits: 0) -> "address payable recentWinner = sPlayers[indexOfWinner]"
+- Line (location: (source ID: 40, lines: 151..152, bytes: 5279..5307), hits: 0) -> "sRecentWinner = recentWinner"
+- Statement (location: (source ID: 40, lines: 151..152, bytes: 5279..5307), hits: 0) -> "sRecentWinner = recentWinner"
+- Line (location: (source ID: 40, lines: 152..153, bytes: 5317..5348), hits: 0) -> "sRaffleState = RaffleState.OPEN"
+- Statement (location: (source ID: 40, lines: 152..153, bytes: 5317..5348), hits: 0) -> "sRaffleState = RaffleState.OPEN"
+- Line (location: (source ID: 40, lines: 153..154, bytes: 5358..5393), hits: 0) -> "sPlayers = new address payable[](0)"
+- Statement (location: (source ID: 40, lines: 153..154, bytes: 5358..5393), hits: 0) -> "sPlayers = new address payable[](0)"
+- Line (location: (source ID: 40, lines: 154..155, bytes: 5422..5454), hits: 0) -> "sLastTimeStamp = block.timestamp"
+- Statement (location: (source ID: 40, lines: 154..155, bytes: 5422..5454), hits: 0) -> "sLastTimeStamp = block.timestamp"
+- Line (location: (source ID: 40, lines: 155..156, bytes: 5464..5496), hits: 0) -> "emit WinnerPicked(sRecentWinner)"
+- Statement (location: (source ID: 40, lines: 155..156, bytes: 5464..5496), hits: 0) -> "emit WinnerPicked(sRecentWinner)"
+- Line (location: (source ID: 40, lines: 158..159, bytes: 5562..5632), hits: 0) -> "(bool success, ) = recentWinner....alue: address(this).balance}(\"\")"
+- Statement (location: (source ID: 40, lines: 158..159, bytes: 5562..5632), hits: 0) -> "(bool success, ) = recentWinner....alue: address(this).balance}(\"\")"
+- Statement (location: (source ID: 40, lines: 158..159, bytes: 5581..5632), hits: 0) -> "recentWinner.call{value: address(this).balance}(\"\")"
+- Line (location: (source ID: 40, lines: 159..160, bytes: 5646..5654), hits: 0) -> "!success"
+- Statement (location: (source ID: 40, lines: 159..160, bytes: 5646..5654), hits: 0) -> "!success"
+- Branch (branch: 3, path: 0) (location: (source ID: 40, lines: 159..162, bytes: 5656..5712), hits: 0) -> "{\n            revert Raffle__TransferFailed();\n        }"
+- Line (location: (source ID: 40, lines: 160..161, bytes: 5670..5701), hits: 0) -> "revert Raffle__TransferFailed()"
+- Statement (location: (source ID: 40, lines: 160..161, bytes: 5670..5701), hits: 0) -> "revert Raffle__TransferFailed()"
+- Line (location: (source ID: 40, lines: 165..168, bytes: 5750..5846), hits: 0) -> "function getEntranceFee() extern...    return I_ENTRANCE_FEE;\n    }"
+- Function "getEntranceFee" (location: (source ID: 40, lines: 165..168, bytes: 5750..5846), hits: 0) -> "function getEntranceFee() extern...    return I_ENTRANCE_FEE;\n    }"
+- Line (location: (source ID: 40, lines: 166..167, bytes: 5818..5839), hits: 0) -> "return I_ENTRANCE_FEE"
+- Statement (location: (source ID: 40, lines: 166..167, bytes: 5818..5839), hits: 0) -> "return I_ENTRANCE_FEE"
+- Line (location: (source ID: 40, lines: 169..172, bytes: 5852..5950), hits: 1) -> "function getRaffleState() extern...      return sRaffleState;\n    }"
+- Function "getRaffleState" (location: (source ID: 40, lines: 169..172, bytes: 5852..5950), hits: 1) -> "function getRaffleState() extern...      return sRaffleState;\n    }"
+- Line (location: (source ID: 40, lines: 170..171, bytes: 5924..5943), hits: 1) -> "return sRaffleState"
+- Statement (location: (source ID: 40, lines: 170..171, bytes: 5924..5943), hits: 1) -> "return sRaffleState"
+- Line (location: (source ID: 40, lines: 173..178, bytes: 5956..6094), hits: 1) -> "function getPlayers(\n        uin... sPlayers[indexOfPlayers];\n    }"
+- Function "getPlayers" (location: (source ID: 40, lines: 173..178, bytes: 5956..6094), hits: 1) -> "function getPlayers(\n        uin... sPlayers[indexOfPlayers];\n    }"
+- Line (location: (source ID: 40, lines: 176..177, bytes: 6056..6087), hits: 1) -> "return sPlayers[indexOfPlayers]"
+- Statement (location: (source ID: 40, lines: 176..177, bytes: 6056..6087), hits: 1) -> "return sPlayers[indexOfPlayers]"
+
+test/mocks/LinkToken.sol:
+- Line (location: (source ID: 41, lines: 19..22, bytes: 452..553), hits: 7) -> "constructor() ERC20(\"LinkToken\",...g.sender, INITIAL_SUPPLY);\n    }"
+- Function "constructor" (location: (source ID: 41, lines: 19..22, bytes: 452..553), hits: 7) -> "constructor() ERC20(\"LinkToken\",...g.sender, INITIAL_SUPPLY);\n    }"
+- Line (location: (source ID: 41, lines: 20..21, bytes: 513..546), hits: 7) -> "_mint(msg.sender, INITIAL_SUPPLY)"
+- Statement (location: (source ID: 41, lines: 20..21, bytes: 513..546), hits: 7) -> "_mint(msg.sender, INITIAL_SUPPLY)"
+- Line (location: (source ID: 41, lines: 23..26, bytes: 559..640), hits: 0) -> "function mint(address to, uint25...\n        _mint(to, value);\n    }"
+- Function "mint" (location: (source ID: 41, lines: 23..26, bytes: 559..640), hits: 0) -> "function mint(address to, uint25...\n        _mint(to, value);\n    }"
+- Line (location: (source ID: 41, lines: 24..25, bytes: 617..633), hits: 0) -> "_mint(to, value)"
+- Statement (location: (source ID: 41, lines: 24..25, bytes: 617..633), hits: 0) -> "_mint(to, value)"
+- Line (location: (source ID: 41, lines: 40..53, bytes: 1063..1474), hits: 0) -> "function transferAndCall(\n      ...    }\n        return true;\n    }"
+- Function "transferAndCall" (location: (source ID: 41, lines: 40..53, bytes: 1063..1474), hits: 0) -> "function transferAndCall(\n      ...    }\n        return true;\n    }"
+- Line (location: (source ID: 41, lines: 45..46, bytes: 1215..1242), hits: 0) -> "super.transfer(_to, _value)"
+- Statement (location: (source ID: 41, lines: 45..46, bytes: 1215..1242), hits: 0) -> "super.transfer(_to, _value)"
+- Line (location: (source ID: 41, lines: 47..48, bytes: 1310..1355), hits: 0) -> "emit Transfer(msg.sender, _to, _value, _data)"
+- Statement (location: (source ID: 41, lines: 47..48, bytes: 1310..1355), hits: 0) -> "emit Transfer(msg.sender, _to, _value, _data)"
+- Line (location: (source ID: 41, lines: 48..49, bytes: 1369..1384), hits: 0) -> "isContract(_to)"
+- Statement (location: (source ID: 41, lines: 48..49, bytes: 1369..1384), hits: 0) -> "isContract(_to)"
+- Branch (branch: 0, path: 0) (location: (source ID: 41, lines: 48..51, bytes: 1386..1447), hits: 0) -> "{\n            contractFallback(_to, _value, _data);\n        }"
+- Line (location: (source ID: 41, lines: 49..50, bytes: 1400..1436), hits: 0) -> "contractFallback(_to, _value, _data)"
+- Statement (location: (source ID: 41, lines: 49..50, bytes: 1400..1436), hits: 0) -> "contractFallback(_to, _value, _data)"
+- Line (location: (source ID: 41, lines: 51..52, bytes: 1456..1467), hits: 0) -> "return true"
+- Statement (location: (source ID: 41, lines: 51..52, bytes: 1456..1467), hits: 0) -> "return true"
+- Line (location: (source ID: 41, lines: 56..64, bytes: 1496..1732), hits: 0) -> "function contractFallback(\n     ...sg.sender, _value, _data);\n    }"
+- Function "contractFallback" (location: (source ID: 41, lines: 56..64, bytes: 1496..1732), hits: 0) -> "function contractFallback(\n     ...sg.sender, _value, _data);\n    }"
+- Line (location: (source ID: 41, lines: 61..62, bytes: 1619..1664), hits: 0) -> "ERC677Receiver receiver = ERC677Receiver(_to)"
+- Statement (location: (source ID: 41, lines: 61..62, bytes: 1619..1664), hits: 0) -> "ERC677Receiver receiver = ERC677Receiver(_to)"
+- Statement (location: (source ID: 41, lines: 61..62, bytes: 1645..1664), hits: 0) -> "ERC677Receiver(_to)"
+- Line (location: (source ID: 41, lines: 62..63, bytes: 1674..1725), hits: 0) -> "receiver.onTokenTransfer(msg.sender, _value, _data)"
+- Statement (location: (source ID: 41, lines: 62..63, bytes: 1674..1725), hits: 0) -> "receiver.onTokenTransfer(msg.sender, _value, _data)"
+- Line (location: (source ID: 41, lines: 65..72, bytes: 1738..1937), hits: 0) -> "function isContract(address _add...        return length > 0;\n    }"
+- Function "isContract" (location: (source ID: 41, lines: 65..72, bytes: 1738..1937), hits: 0) -> "function isContract(address _add...        return length > 0;\n    }"
+- Line (location: (source ID: 41, lines: 66..67, bytes: 1819..1833), hits: 0) -> "uint256 length"
+- Statement (location: (source ID: 41, lines: 66..67, bytes: 1819..1833), hits: 0) -> "uint256 length"
+- Line (location: (source ID: 41, lines: 68..69, bytes: 1866..1894), hits: 0) -> "length := extcodesize(_addr)"
+- Statement (location: (source ID: 41, lines: 68..69, bytes: 1866..1894), hits: 0) -> "length := extcodesize(_addr)"
+- Line (location: (source ID: 41, lines: 70..71, bytes: 1913..1930), hits: 0) -> "return length > 0"
+- Statement (location: (source ID: 41, lines: 70..71, bytes: 1913..1930), hits: 0) -> "return length > 0"
+- Statement (location: (source ID: 41, lines: 70..71, bytes: 1920..1930), hits: 0) -> "length > 0"
+
+Anchors for Contract "HelperConfig" (solc 0.8.19, source ID 38):
+- creation IC 179 -> Item 39: Line (location: (source ID: 38, lines: 35..38, bytes: 1027..1118), hits: 7)
+- creation IC 179 -> Item 40: Function "constructor" (location: (source ID: 38, lines: 35..38, bytes: 1027..1118), hits: 7)
+- creation IC 192 -> Item 41: Line (location: (source ID: 38, lines: 36..37, bytes: 1051..1111), hits: 7)
+- creation IC 192 -> Item 42: Statement (location: (source ID: 38, lines: 36..37, bytes: 1051..1111), hits: 7)
+- creation IC 456 -> Item 60: Line (location: (source ID: 38, lines: 51..63, bytes: 1520..2119), hits: 7)
+- creation IC 456 -> Item 61: Function "getSepoliaEthConfig" (location: (source ID: 38, lines: 51..63, bytes: 1520..2119), hits: 7)
+- creation IC 465 -> Item 62: Line (location: (source ID: 38, lines: 52..62, bytes: 1604..2112), hits: 7)
+- creation IC 465 -> Item 63: Statement (location: (source ID: 38, lines: 52..62, bytes: 1604..2112), hits: 7)
+-  runtime IC 235 -> Item 43: Line (location: (source ID: 38, lines: 39..50, bytes: 1124..1514), hits: 0)
+-  runtime IC 235 -> Item 44: Function "getConfigByChainId" (location: (source ID: 38, lines: 39..50, bytes: 1124..1514), hits: 0)
+-  runtime IC 2090 -> Item 45: Line (location: (source ID: 38, lines: 42..43, bytes: 1235..1287), hits: 14)
+-  runtime IC 2090 -> Item 46: Statement (location: (source ID: 38, lines: 42..43, bytes: 1235..1287), hits: 14)
+-  runtime IC 2197 -> Item 47: Branch (branch: 0, path: 0) (location: (source ID: 38, lines: 42..45, bytes: 1289..1344), hits: 0)
+-  runtime IC 2512 -> Item 48: Branch (branch: 0, path: 1) (location: (source ID: 38, lines: 42..49, bytes: 1231..1508), hits: 0)
+-  runtime IC 2197 -> Item 49: Line (location: (source ID: 38, lines: 43..44, bytes: 1303..1333), hits: 0)
+-  runtime IC 2197 -> Item 50: Statement (location: (source ID: 38, lines: 43..44, bytes: 1303..1333), hits: 0)
+-  runtime IC 2488 -> Item 51: Line (location: (source ID: 38, lines: 44..45, bytes: 1354..1379), hits: 14)
+-  runtime IC 2488 -> Item 52: Statement (location: (source ID: 38, lines: 44..45, bytes: 1354..1379), hits: 14)
+-  runtime IC 2495 -> Item 53: Branch (branch: 1, path: 0) (location: (source ID: 38, lines: 44..47, bytes: 1381..1440), hits: 14)
+-  runtime IC 2512 -> Item 54: Branch (branch: 1, path: 1) (location: (source ID: 38, lines: 44..49, bytes: 1350..1508), hits: 0)
+-  runtime IC 2495 -> Item 55: Line (location: (source ID: 38, lines: 45..46, bytes: 1395..1429), hits: 14)
+-  runtime IC 2495 -> Item 56: Statement (location: (source ID: 38, lines: 45..46, bytes: 1395..1429), hits: 14)
+-  runtime IC 2495 -> Item 57: Statement (location: (source ID: 38, lines: 45..46, bytes: 1402..1429), hits: 14)
+-  runtime IC 2513 -> Item 58: Line (location: (source ID: 38, lines: 47..48, bytes: 1460..1497), hits: 0)
+-  runtime IC 2513 -> Item 59: Statement (location: (source ID: 38, lines: 47..48, bytes: 1460..1497), hits: 0)
+-  runtime IC 593 -> Item 60: Line (location: (source ID: 38, lines: 51..63, bytes: 1520..2119), hits: 7)
+-  runtime IC 593 -> Item 61: Function "getSepoliaEthConfig" (location: (source ID: 38, lines: 51..63, bytes: 1520..2119), hits: 7)
+-  runtime IC 2955 -> Item 62: Line (location: (source ID: 38, lines: 52..62, bytes: 1604..2112), hits: 7)
+-  runtime IC 2955 -> Item 63: Statement (location: (source ID: 38, lines: 52..62, bytes: 1604..2112), hits: 7)
+-  runtime IC 525 -> Item 64: Line (location: (source ID: 38, lines: 64..67, bytes: 2125..2241), hits: 14)
+-  runtime IC 525 -> Item 65: Function "getConfig" (location: (source ID: 38, lines: 64..67, bytes: 2125..2241), hits: 14)
+-  runtime IC 2923 -> Item 66: Line (location: (source ID: 38, lines: 65..66, bytes: 2194..2234), hits: 14)
+-  runtime IC 2923 -> Item 67: Statement (location: (source ID: 38, lines: 65..66, bytes: 2194..2234), hits: 14)
+-  runtime IC 2923 -> Item 68: Statement (location: (source ID: 38, lines: 65..66, bytes: 2201..2234), hits: 14)
+-  runtime IC 201 -> Item 69: Line (location: (source ID: 38, lines: 68..95, bytes: 2247..3277), hits: 0)
+-  runtime IC 201 -> Item 70: Function "getOrCreateAnvilEthConfig" (location: (source ID: 38, lines: 68..95, bytes: 2247..3277), hits: 0)
+-  runtime IC 672 -> Item 71: Line (location: (source ID: 38, lines: 70..71, bytes: 2394..2441), hits: 14)
+-  runtime IC 672 -> Item 72: Statement (location: (source ID: 38, lines: 70..71, bytes: 2394..2441), hits: 14)
+-  runtime IC 762 -> Item 73: Branch (branch: 2, path: 0) (location: (source ID: 38, lines: 70..73, bytes: 2443..2493), hits: 7)
+-  runtime IC 762 -> Item 74: Line (location: (source ID: 38, lines: 71..72, bytes: 2457..2482), hits: 7)
+-  runtime IC 762 -> Item 75: Statement (location: (source ID: 38, lines: 71..72, bytes: 2457..2482), hits: 7)
+-  runtime IC 1054 -> Item 76: Line (location: (source ID: 38, lines: 75..76, bytes: 2535..2554), hits: 7)
+-  runtime IC 1054 -> Item 77: Statement (location: (source ID: 38, lines: 75..76, bytes: 2535..2554), hits: 7)
+-  runtime IC 1151 -> Item 78: Line (location: (source ID: 38, lines: 76..81, bytes: 2564..2731), hits: 7)
+-  runtime IC 1151 -> Item 79: Statement (location: (source ID: 38, lines: 76..81, bytes: 2564..2731), hits: 7)
+-  runtime IC 1153 -> Item 80: Statement (location: (source ID: 38, lines: 76..81, bytes: 2608..2731), hits: 7)
+-  runtime IC 1269 -> Item 81: Line (location: (source ID: 38, lines: 81..82, bytes: 2741..2778), hits: 7)
+-  runtime IC 1269 -> Item 82: Statement (location: (source ID: 38, lines: 81..82, bytes: 2741..2778), hits: 7)
+-  runtime IC 1271 -> Item 83: Statement (location: (source ID: 38, lines: 81..82, bytes: 2763..2778), hits: 7)
+-  runtime IC 1338 -> Item 84: Line (location: (source ID: 38, lines: 82..83, bytes: 2788..2806), hits: 7)
+-  runtime IC 1338 -> Item 85: Statement (location: (source ID: 38, lines: 82..83, bytes: 2788..2806), hits: 7)
+-  runtime IC 1435 -> Item 86: Line (location: (source ID: 38, lines: 84..93, bytes: 2817..3235), hits: 7)
+-  runtime IC 1435 -> Item 87: Statement (location: (source ID: 38, lines: 84..93, bytes: 2817..3235), hits: 7)
+-  runtime IC 1809 -> Item 88: Line (location: (source ID: 38, lines: 93..94, bytes: 3245..3270), hits: 7)
+-  runtime IC 1809 -> Item 89: Statement (location: (source ID: 38, lines: 93..94, bytes: 3245..3270), hits: 7)
+
+Anchors for Contract "FundSubscription" (solc 0.8.19, source ID 39):
+-  runtime IC 425 -> Item 123: Line (location: (source ID: 39, lines: 43..50, bytes: 1531..1909), hits: 0)
+-  runtime IC 425 -> Item 124: Function "fundSubcscriptionUsingConfig" (location: (source ID: 39, lines: 43..50, bytes: 1531..1909), hits: 0)
+-  runtime IC 1560 -> Item 125: Line (location: (source ID: 39, lines: 44..45, bytes: 1588..1634), hits: 0)
+-  runtime IC 1560 -> Item 126: Statement (location: (source ID: 39, lines: 44..45, bytes: 1588..1634), hits: 0)
+-  runtime IC 1562 -> Item 127: Statement (location: (source ID: 39, lines: 44..45, bytes: 1616..1634), hits: 0)
+-  runtime IC 1608 -> Item 128: Line (location: (source ID: 39, lines: 45..46, bytes: 1644..1708), hits: 0)
+-  runtime IC 1608 -> Item 129: Statement (location: (source ID: 39, lines: 45..46, bytes: 1644..1708), hits: 0)
+-  runtime IC 1732 -> Item 130: Line (location: (source ID: 39, lines: 46..47, bytes: 1718..1774), hits: 0)
+-  runtime IC 1732 -> Item 131: Statement (location: (source ID: 39, lines: 46..47, bytes: 1718..1774), hits: 0)
+-  runtime IC 1856 -> Item 132: Line (location: (source ID: 39, lines: 47..48, bytes: 1784..1833), hits: 0)
+-  runtime IC 1856 -> Item 133: Statement (location: (source ID: 39, lines: 47..48, bytes: 1784..1833), hits: 0)
+-  runtime IC 1980 -> Item 134: Line (location: (source ID: 39, lines: 48..49, bytes: 1843..1902), hits: 0)
+-  runtime IC 1980 -> Item 135: Statement (location: (source ID: 39, lines: 48..49, bytes: 1843..1902), hits: 0)
+-  runtime IC 211 -> Item 136: Line (location: (source ID: 39, lines: 51..77, bytes: 1915..2747), hits: 7)
+-  runtime IC 211 -> Item 137: Function "fundSubscription" (location: (source ID: 39, lines: 51..77, bytes: 1915..2747), hits: 7)
+-  runtime IC 484 -> Item 138: Line (location: (source ID: 39, lines: 56..57, bytes: 2055..2108), hits: 7)
+-  runtime IC 484 -> Item 139: Statement (location: (source ID: 39, lines: 56..57, bytes: 2055..2108), hits: 7)
+-  runtime IC 549 -> Item 140: Line (location: (source ID: 39, lines: 57..58, bytes: 2118..2171), hits: 7)
+-  runtime IC 549 -> Item 141: Statement (location: (source ID: 39, lines: 57..58, bytes: 2118..2171), hits: 7)
+-  runtime IC 614 -> Item 142: Line (location: (source ID: 39, lines: 58..59, bytes: 2181..2222), hits: 7)
+-  runtime IC 614 -> Item 143: Statement (location: (source ID: 39, lines: 58..59, bytes: 2181..2222), hits: 7)
+-  runtime IC 682 -> Item 144: Line (location: (source ID: 39, lines: 60..61, bytes: 2237..2268), hits: 7)
+-  runtime IC 682 -> Item 145: Statement (location: (source ID: 39, lines: 60..61, bytes: 2237..2268), hits: 7)
+-  runtime IC 710 -> Item 146: Branch (branch: 0, path: 0) (location: (source ID: 39, lines: 60..68, bytes: 2270..2490), hits: 7)
+-  runtime IC 1458 -> Item 147: Branch (branch: 0, path: 1) (location: (source ID: 39, lines: 60..76, bytes: 2233..2741), hits: 0)
+-  runtime IC 710 -> Item 148: Line (location: (source ID: 39, lines: 61..62, bytes: 2284..2303), hits: 7)
+-  runtime IC 710 -> Item 149: Statement (location: (source ID: 39, lines: 61..62, bytes: 2284..2303), hits: 7)
+-  runtime IC 807 -> Item 150: Line (location: (source ID: 39, lines: 62..66, bytes: 2317..2447), hits: 7)
+-  runtime IC 807 -> Item 151: Statement (location: (source ID: 39, lines: 62..66, bytes: 2317..2447), hits: 7)
+-  runtime IC 949 -> Item 152: Line (location: (source ID: 39, lines: 66..67, bytes: 2461..2479), hits: 7)
+-  runtime IC 949 -> Item 153: Statement (location: (source ID: 39, lines: 66..67, bytes: 2461..2479), hits: 7)
+-  runtime IC 1073 -> Item 154: Line (location: (source ID: 39, lines: 68..69, bytes: 2510..2529), hits: 0)
+-  runtime IC 1073 -> Item 155: Statement (location: (source ID: 39, lines: 68..69, bytes: 2510..2529), hits: 0)
+-  runtime IC 1170 -> Item 156: Line (location: (source ID: 39, lines: 69..74, bytes: 2543..2698), hits: 0)
+-  runtime IC 1170 -> Item 157: Statement (location: (source ID: 39, lines: 69..74, bytes: 2543..2698), hits: 0)
+-  runtime IC 1366 -> Item 158: Line (location: (source ID: 39, lines: 74..75, bytes: 2712..2730), hits: 0)
+-  runtime IC 1366 -> Item 159: Statement (location: (source ID: 39, lines: 74..75, bytes: 2712..2730), hits: 0)
+-  runtime IC 379 -> Item 160: Line (location: (source ID: 39, lines: 78..81, bytes: 2753..2822), hits: 0)
+-  runtime IC 379 -> Item 161: Function "run.1" (location: (source ID: 39, lines: 78..81, bytes: 2753..2822), hits: 0)
+-  runtime IC 1542 -> Item 162: Line (location: (source ID: 39, lines: 79..80, bytes: 2785..2815), hits: 0)
+-  runtime IC 1542 -> Item 163: Statement (location: (source ID: 39, lines: 79..80, bytes: 2785..2815), hits: 0)
+
+Anchors for Contract "LinkToken" (solc 0.8.19, source ID 41):
+- creation IC 5 -> Item 299: Line (location: (source ID: 41, lines: 19..22, bytes: 452..553), hits: 7)
+- creation IC 5 -> Item 300: Function "constructor" (location: (source ID: 41, lines: 19..22, bytes: 452..553), hits: 7)
+- creation IC 213 -> Item 301: Line (location: (source ID: 41, lines: 20..21, bytes: 513..546), hits: 7)
+- creation IC 213 -> Item 302: Statement (location: (source ID: 41, lines: 20..21, bytes: 513..546), hits: 7)
+-  runtime IC 544 -> Item 303: Line (location: (source ID: 41, lines: 23..26, bytes: 559..640), hits: 0)
+-  runtime IC 544 -> Item 304: Function "mint" (location: (source ID: 41, lines: 23..26, bytes: 559..640), hits: 0)
+-  runtime IC 2117 -> Item 305: Line (location: (source ID: 41, lines: 24..25, bytes: 617..633), hits: 0)
+-  runtime IC 2117 -> Item 306: Statement (location: (source ID: 41, lines: 24..25, bytes: 617..633), hits: 0)
+-  runtime IC 496 -> Item 307: Line (location: (source ID: 41, lines: 40..53, bytes: 1063..1474), hits: 0)
+-  runtime IC 496 -> Item 308: Function "transferAndCall" (location: (source ID: 41, lines: 40..53, bytes: 1063..1474), hits: 0)
+-  runtime IC 1966 -> Item 309: Line (location: (source ID: 41, lines: 45..46, bytes: 1215..1242), hits: 0)
+-  runtime IC 1966 -> Item 310: Statement (location: (source ID: 41, lines: 45..46, bytes: 1215..1242), hits: 0)
+-  runtime IC 1977 -> Item 311: Line (location: (source ID: 41, lines: 47..48, bytes: 1310..1355), hits: 0)
+-  runtime IC 1977 -> Item 312: Statement (location: (source ID: 41, lines: 47..48, bytes: 1310..1355), hits: 0)
+-  runtime IC 2080 -> Item 313: Line (location: (source ID: 41, lines: 48..49, bytes: 1369..1384), hits: 0)
+-  runtime IC 2080 -> Item 314: Statement (location: (source ID: 41, lines: 48..49, bytes: 1369..1384), hits: 0)
+-  runtime IC 2094 -> Item 315: Branch (branch: 0, path: 0) (location: (source ID: 41, lines: 48..51, bytes: 1386..1447), hits: 0)
+-  runtime IC 2094 -> Item 316: Line (location: (source ID: 41, lines: 49..50, bytes: 1400..1436), hits: 0)
+-  runtime IC 2094 -> Item 317: Statement (location: (source ID: 41, lines: 49..50, bytes: 1400..1436), hits: 0)
+-  runtime IC 2106 -> Item 318: Line (location: (source ID: 41, lines: 51..52, bytes: 1456..1467), hits: 0)
+-  runtime IC 2106 -> Item 319: Statement (location: (source ID: 41, lines: 51..52, bytes: 1456..1467), hits: 0)
+-  runtime IC 3559 -> Item 320: Line (location: (source ID: 41, lines: 56..64, bytes: 1496..1732), hits: 0)
+-  runtime IC 3559 -> Item 321: Function "contractFallback" (location: (source ID: 41, lines: 56..64, bytes: 1496..1732), hits: 0)
+-  runtime IC 3560 -> Item 322: Line (location: (source ID: 41, lines: 61..62, bytes: 1619..1664), hits: 0)
+-  runtime IC 3560 -> Item 323: Statement (location: (source ID: 41, lines: 61..62, bytes: 1619..1664), hits: 0)
+-  runtime IC 3562 -> Item 324: Statement (location: (source ID: 41, lines: 61..62, bytes: 1645..1664), hits: 0)
+-  runtime IC 3565 -> Item 325: Line (location: (source ID: 41, lines: 62..63, bytes: 1674..1725), hits: 0)
+-  runtime IC 3565 -> Item 326: Statement (location: (source ID: 41, lines: 62..63, bytes: 1674..1725), hits: 0)
+-  runtime IC 3540 -> Item 327: Line (location: (source ID: 41, lines: 65..72, bytes: 1738..1937), hits: 0)
+-  runtime IC 3540 -> Item 328: Function "isContract" (location: (source ID: 41, lines: 65..72, bytes: 1738..1937), hits: 0)
+-  runtime IC 3543 -> Item 329: Line (location: (source ID: 41, lines: 66..67, bytes: 1819..1833), hits: 0)
+-  runtime IC 3543 -> Item 330: Statement (location: (source ID: 41, lines: 66..67, bytes: 1819..1833), hits: 0)
+-  runtime IC 3544 -> Item 331: Line (location: (source ID: 41, lines: 68..69, bytes: 1866..1894), hits: 0)
+-  runtime IC 3544 -> Item 332: Statement (location: (source ID: 41, lines: 68..69, bytes: 1866..1894), hits: 0)
+-  runtime IC 3548 -> Item 333: Line (location: (source ID: 41, lines: 70..71, bytes: 1913..1930), hits: 0)
+-  runtime IC 3548 -> Item 334: Statement (location: (source ID: 41, lines: 70..71, bytes: 1913..1930), hits: 0)
+-  runtime IC 3548 -> Item 335: Statement (location: (source ID: 41, lines: 70..71, bytes: 1920..1930), hits: 0)
+
+Anchors for Contract "AddConsumer" (solc 0.8.19, source ID 39):
+-  runtime IC 119 -> Item 164: Line (location: (source ID: 39, lines: 84..90, bytes: 2863..3192), hits: 0)
+-  runtime IC 119 -> Item 165: Function "addConsumerUsingConfig" (location: (source ID: 39, lines: 84..90, bytes: 2863..3192), hits: 0)
+-  runtime IC 747 -> Item 166: Line (location: (source ID: 39, lines: 85..86, bytes: 2942..2988), hits: 0)
+-  runtime IC 747 -> Item 167: Statement (location: (source ID: 39, lines: 85..86, bytes: 2942..2988), hits: 0)
+-  runtime IC 749 -> Item 168: Statement (location: (source ID: 39, lines: 85..86, bytes: 2970..2988), hits: 0)
+-  runtime IC 795 -> Item 169: Line (location: (source ID: 39, lines: 86..87, bytes: 2998..3045), hits: 0)
+-  runtime IC 795 -> Item 170: Statement (location: (source ID: 39, lines: 86..87, bytes: 2998..3045), hits: 0)
+-  runtime IC 919 -> Item 171: Line (location: (source ID: 39, lines: 87..88, bytes: 3055..3119), hits: 0)
+-  runtime IC 919 -> Item 172: Statement (location: (source ID: 39, lines: 87..88, bytes: 3055..3119), hits: 0)
+-  runtime IC 1043 -> Item 173: Line (location: (source ID: 39, lines: 88..89, bytes: 3129..3185), hits: 0)
+-  runtime IC 1043 -> Item 174: Statement (location: (source ID: 39, lines: 88..89, bytes: 3129..3185), hits: 0)
+-  runtime IC 87 -> Item 175: Line (location: (source ID: 39, lines: 91..107, bytes: 3198..3692), hits: 7)
+-  runtime IC 87 -> Item 176: Function "addConsumer" (location: (source ID: 39, lines: 91..107, bytes: 3198..3692), hits: 7)
+-  runtime IC 198 -> Item 177: Line (location: (source ID: 39, lines: 96..97, bytes: 3333..3394), hits: 7)
+-  runtime IC 198 -> Item 178: Statement (location: (source ID: 39, lines: 96..97, bytes: 3333..3394), hits: 7)
+-  runtime IC 263 -> Item 179: Line (location: (source ID: 39, lines: 97..98, bytes: 3404..3454), hits: 7)
+-  runtime IC 263 -> Item 180: Statement (location: (source ID: 39, lines: 97..98, bytes: 3404..3454), hits: 7)
+-  runtime IC 328 -> Item 181: Line (location: (source ID: 39, lines: 98..99, bytes: 3464..3506), hits: 7)
+-  runtime IC 328 -> Item 182: Statement (location: (source ID: 39, lines: 98..99, bytes: 3464..3506), hits: 7)
+-  runtime IC 414 -> Item 183: Line (location: (source ID: 39, lines: 100..101, bytes: 3517..3536), hits: 7)
+-  runtime IC 414 -> Item 184: Statement (location: (source ID: 39, lines: 100..101, bytes: 3517..3536), hits: 7)
+-  runtime IC 511 -> Item 185: Line (location: (source ID: 39, lines: 101..105, bytes: 3546..3657), hits: 7)
+-  runtime IC 511 -> Item 186: Statement (location: (source ID: 39, lines: 101..105, bytes: 3546..3657), hits: 7)
+-  runtime IC 645 -> Item 187: Line (location: (source ID: 39, lines: 105..106, bytes: 3667..3685), hits: 7)
+-  runtime IC 645 -> Item 188: Statement (location: (source ID: 39, lines: 105..106, bytes: 3667..3685), hits: 7)
+-  runtime IC 151 -> Item 189: Line (location: (source ID: 39, lines: 108..115, bytes: 3698..3919), hits: 0)
+-  runtime IC 151 -> Item 190: Function "run.2" (location: (source ID: 39, lines: 108..115, bytes: 3698..3919), hits: 0)
+-  runtime IC 1062 -> Item 191: Line (location: (source ID: 39, lines: 109..113, bytes: 3730..3858), hits: 0)
+-  runtime IC 1062 -> Item 192: Statement (location: (source ID: 39, lines: 109..113, bytes: 3730..3858), hits: 0)
+-  runtime IC 1064 -> Item 193: Statement (location: (source ID: 39, lines: 109..113, bytes: 3761..3858), hits: 0)
+-  runtime IC 1131 -> Item 194: Line (location: (source ID: 39, lines: 113..114, bytes: 3868..3912), hits: 0)
+-  runtime IC 1131 -> Item 195: Statement (location: (source ID: 39, lines: 113..114, bytes: 3868..3912), hits: 0)
+
+Anchors for Contract "Raffle" (solc 0.8.19, source ID 40):
+- creation IC 6 -> Item 196: Line (location: (source ID: 40, lines: 48..67, bytes: 1476..2064), hits: 7)
+- creation IC 6 -> Item 197: Function "constructor" (location: (source ID: 40, lines: 48..67, bytes: 1476..2064), hits: 7)
+- creation IC 482 -> Item 198: Line (location: (source ID: 40, lines: 57..58, bytes: 1749..1777), hits: 7)
+- creation IC 482 -> Item 199: Statement (location: (source ID: 40, lines: 57..58, bytes: 1749..1777), hits: 7)
+- creation IC 490 -> Item 200: Line (location: (source ID: 40, lines: 59..60, bytes: 1841..1862), hits: 7)
+- creation IC 490 -> Item 201: Statement (location: (source ID: 40, lines: 59..60, bytes: 1841..1862), hits: 7)
+- creation IC 498 -> Item 202: Line (location: (source ID: 40, lines: 60..61, bytes: 1872..1891), hits: 7)
+- creation IC 498 -> Item 203: Statement (location: (source ID: 40, lines: 60..61, bytes: 1872..1891), hits: 7)
+- creation IC 506 -> Item 204: Line (location: (source ID: 40, lines: 61..62, bytes: 1901..1926), hits: 7)
+- creation IC 506 -> Item 205: Statement (location: (source ID: 40, lines: 61..62, bytes: 1901..1926), hits: 7)
+- creation IC 514 -> Item 206: Line (location: (source ID: 40, lines: 62..63, bytes: 1936..1973), hits: 7)
+- creation IC 514 -> Item 207: Statement (location: (source ID: 40, lines: 62..63, bytes: 1936..1973), hits: 7)
+- creation IC 535 -> Item 208: Line (location: (source ID: 40, lines: 64..65, bytes: 1984..2015), hits: 7)
+- creation IC 535 -> Item 209: Statement (location: (source ID: 40, lines: 64..65, bytes: 1984..2015), hits: 7)
+- creation IC 581 -> Item 210: Line (location: (source ID: 40, lines: 65..66, bytes: 2025..2057), hits: 7)
+- creation IC 581 -> Item 211: Statement (location: (source ID: 40, lines: 65..66, bytes: 2025..2057), hits: 7)
+-  runtime IC 299 -> Item 212: Line (location: (source ID: 40, lines: 68..80, bytes: 2070..2505), hits: 6)
+-  runtime IC 299 -> Item 213: Function "enterRaffle" (location: (source ID: 40, lines: 68..80, bytes: 2070..2505), hits: 6)
+-  runtime IC 926 -> Item 214: Line (location: (source ID: 40, lines: 70..71, bytes: 2221..2247), hits: 6)
+-  runtime IC 926 -> Item 215: Statement (location: (source ID: 40, lines: 70..71, bytes: 2221..2247), hits: 6)
+-  runtime IC 966 -> Item 216: Branch (branch: 0, path: 0) (location: (source ID: 40, lines: 70..73, bytes: 2249..2312), hits: 1)
+-  runtime IC 966 -> Item 217: Line (location: (source ID: 40, lines: 71..72, bytes: 2263..2301), hits: 1)
+-  runtime IC 966 -> Item 218: Statement (location: (source ID: 40, lines: 71..72, bytes: 2263..2301), hits: 1)
+-  runtime IC 1016 -> Item 219: Line (location: (source ID: 40, lines: 73..74, bytes: 2325..2357), hits: 5)
+-  runtime IC 1016 -> Item 220: Statement (location: (source ID: 40, lines: 73..74, bytes: 2325..2357), hits: 5)
+-  runtime IC 1075 -> Item 221: Branch (branch: 1, path: 0) (location: (source ID: 40, lines: 73..76, bytes: 2359..2414), hits: 1)
+-  runtime IC 1075 -> Item 222: Line (location: (source ID: 40, lines: 74..75, bytes: 2373..2403), hits: 1)
+-  runtime IC 1075 -> Item 223: Statement (location: (source ID: 40, lines: 74..75, bytes: 2373..2403), hits: 1)
+-  runtime IC 1125 -> Item 224: Line (location: (source ID: 40, lines: 76..77, bytes: 2423..2457), hits: 4)
+-  runtime IC 1125 -> Item 225: Statement (location: (source ID: 40, lines: 76..77, bytes: 2423..2457), hits: 4)
+-  runtime IC 1224 -> Item 226: Line (location: (source ID: 40, lines: 78..79, bytes: 2468..2498), hits: 4)
+-  runtime IC 1224 -> Item 227: Statement (location: (source ID: 40, lines: 78..79, bytes: 2468..2498), hits: 4)
+-  runtime IC 411 -> Item 228: Line (location: (source ID: 40, lines: 94..110, bytes: 3011..3620), hits: 2)
+-  runtime IC 411 -> Item 229: Function "checkUpkeep" (location: (source ID: 40, lines: 94..110, bytes: 3011..3620), hits: 2)
+-  runtime IC 1902 -> Item 230: Line (location: (source ID: 40, lines: 98..99, bytes: 3212..3283), hits: 4)
+-  runtime IC 1902 -> Item 231: Statement (location: (source ID: 40, lines: 98..99, bytes: 3212..3283), hits: 4)
+-  runtime IC 1955 -> Item 232: Line (location: (source ID: 40, lines: 99..100, bytes: 3293..3346), hits: 4)
+-  runtime IC 1955 -> Item 233: Statement (location: (source ID: 40, lines: 99..100, bytes: 3293..3346), hits: 4)
+-  runtime IC 1957 -> Item 234: Statement (location: (source ID: 40, lines: 99..100, bytes: 3314..3346), hits: 4)
+-  runtime IC 2013 -> Item 235: Line (location: (source ID: 40, lines: 100..101, bytes: 3356..3399), hits: 4)
+-  runtime IC 2013 -> Item 236: Statement (location: (source ID: 40, lines: 100..101, bytes: 3356..3399), hits: 4)
+-  runtime IC 2015 -> Item 237: Statement (location: (source ID: 40, lines: 100..101, bytes: 3374..3399), hits: 4)
+-  runtime IC 2020 -> Item 238: Line (location: (source ID: 40, lines: 101..102, bytes: 3409..3446), hits: 4)
+-  runtime IC 2020 -> Item 239: Statement (location: (source ID: 40, lines: 101..102, bytes: 3409..3446), hits: 4)
+-  runtime IC 2022 -> Item 240: Statement (location: (source ID: 40, lines: 101..102, bytes: 3427..3446), hits: 4)
+-  runtime IC 2032 -> Item 241: Line (location: (source ID: 40, lines: 103..108, bytes: 3457..3578), hits: 4)
+-  runtime IC 2032 -> Item 242: Statement (location: (source ID: 40, lines: 103..108, bytes: 3457..3578), hits: 4)
+-  runtime IC 2062 -> Item 243: Line (location: (source ID: 40, lines: 108..109, bytes: 3588..3613), hits: 4)
+-  runtime IC 2062 -> Item 244: Statement (location: (source ID: 40, lines: 108..109, bytes: 3588..3613), hits: 4)
+-  runtime IC 309 -> Item 245: Line (location: (source ID: 40, lines: 112..140, bytes: 3732..4895), hits: 2)
+-  runtime IC 309 -> Item 246: Function "performUpkeep" (location: (source ID: 40, lines: 112..140, bytes: 3732..4895), hits: 2)
+-  runtime IC 1293 -> Item 247: Line (location: (source ID: 40, lines: 114..115, bytes: 3825..3864), hits: 2)
+-  runtime IC 1293 -> Item 248: Statement (location: (source ID: 40, lines: 114..115, bytes: 3825..3864), hits: 2)
+-  runtime IC 1295 -> Item 249: Statement (location: (source ID: 40, lines: 114..115, bytes: 3849..3864), hits: 2)
+-  runtime IC 1322 -> Item 250: Line (location: (source ID: 40, lines: 115..116, bytes: 3878..3891), hits: 2)
+-  runtime IC 1322 -> Item 251: Statement (location: (source ID: 40, lines: 115..116, bytes: 3878..3891), hits: 2)
+-  runtime IC 1327 -> Item 252: Branch (branch: 2, path: 0) (location: (source ID: 40, lines: 115..122, bytes: 3893..4073), hits: 0)
+-  runtime IC 1327 -> Item 253: Line (location: (source ID: 40, lines: 116..121, bytes: 3907..4062), hits: 0)
+-  runtime IC 1327 -> Item 254: Statement (location: (source ID: 40, lines: 116..121, bytes: 3907..4062), hits: 0)
+-  runtime IC 1430 -> Item 255: Line (location: (source ID: 40, lines: 123..124, bytes: 4083..4121), hits: 2)
+-  runtime IC 1430 -> Item 256: Statement (location: (source ID: 40, lines: 123..124, bytes: 4083..4121), hits: 2)
+-  runtime IC 1473 -> Item 257: Line (location: (source ID: 40, lines: 126..138, bytes: 4212..4834), hits: 2)
+-  runtime IC 1473 -> Item 258: Statement (location: (source ID: 40, lines: 126..138, bytes: 4212..4834), hits: 2)
+-  runtime IC 1475 -> Item 259: Statement (location: (source ID: 40, lines: 126..138, bytes: 4264..4834), hits: 2)
+-  runtime IC 1661 -> Item 260: Line (location: (source ID: 40, lines: 138..139, bytes: 4844..4888), hits: 2)
+-  runtime IC 1661 -> Item 261: Statement (location: (source ID: 40, lines: 138..139, bytes: 4844..4888), hits: 2)
+-  runtime IC 3076 -> Item 262: Line (location: (source ID: 40, lines: 142..163, bytes: 4931..5718), hits: 0)
+-  runtime IC 3076 -> Item 263: Function "fulfillRandomWords" (location: (source ID: 40, lines: 142..163, bytes: 4931..5718), hits: 0)
+-  runtime IC 3077 -> Item 264: Line (location: (source ID: 40, lines: 149..150, bytes: 5149..5205), hits: 0)
+-  runtime IC 3077 -> Item 265: Statement (location: (source ID: 40, lines: 149..150, bytes: 5149..5205), hits: 0)
+-  runtime IC 3079 -> Item 266: Statement (location: (source ID: 40, lines: 149..150, bytes: 5173..5205), hits: 0)
+-  runtime IC 3124 -> Item 267: Line (location: (source ID: 40, lines: 150..151, bytes: 5215..5269), hits: 0)
+-  runtime IC 3124 -> Item 268: Statement (location: (source ID: 40, lines: 150..151, bytes: 5215..5269), hits: 0)
+-  runtime IC 3191 -> Item 269: Line (location: (source ID: 40, lines: 151..152, bytes: 5279..5307), hits: 0)
+-  runtime IC 3191 -> Item 270: Statement (location: (source ID: 40, lines: 151..152, bytes: 5279..5307), hits: 0)
+-  runtime IC 3256 -> Item 271: Line (location: (source ID: 40, lines: 152..153, bytes: 5317..5348), hits: 0)
+-  runtime IC 3256 -> Item 272: Statement (location: (source ID: 40, lines: 152..153, bytes: 5317..5348), hits: 0)
+-  runtime IC 3299 -> Item 273: Line (location: (source ID: 40, lines: 153..154, bytes: 5358..5393), hits: 0)
+-  runtime IC 3299 -> Item 274: Statement (location: (source ID: 40, lines: 153..154, bytes: 5358..5393), hits: 0)
+-  runtime IC 3395 -> Item 275: Line (location: (source ID: 40, lines: 154..155, bytes: 5422..5454), hits: 0)
+-  runtime IC 3395 -> Item 276: Statement (location: (source ID: 40, lines: 154..155, bytes: 5422..5454), hits: 0)
+-  runtime IC 3402 -> Item 277: Line (location: (source ID: 40, lines: 155..156, bytes: 5464..5496), hits: 0)
+-  runtime IC 3402 -> Item 278: Statement (location: (source ID: 40, lines: 155..156, bytes: 5464..5496), hits: 0)
+-  runtime IC 3503 -> Item 279: Line (location: (source ID: 40, lines: 158..159, bytes: 5562..5632), hits: 0)
+-  runtime IC 3503 -> Item 280: Statement (location: (source ID: 40, lines: 158..159, bytes: 5562..5632), hits: 0)
+-  runtime IC 3505 -> Item 281: Statement (location: (source ID: 40, lines: 158..159, bytes: 5581..5632), hits: 0)
+-  runtime IC 3611 -> Item 282: Line (location: (source ID: 40, lines: 159..160, bytes: 5646..5654), hits: 0)
+-  runtime IC 3611 -> Item 283: Statement (location: (source ID: 40, lines: 159..160, bytes: 5646..5654), hits: 0)
+-  runtime IC 3616 -> Item 284: Branch (branch: 3, path: 0) (location: (source ID: 40, lines: 159..162, bytes: 5656..5712), hits: 0)
+-  runtime IC 3616 -> Item 285: Line (location: (source ID: 40, lines: 160..161, bytes: 5670..5701), hits: 0)
+-  runtime IC 3616 -> Item 286: Statement (location: (source ID: 40, lines: 160..161, bytes: 5670..5701), hits: 0)
+-  runtime IC 172 -> Item 287: Line (location: (source ID: 40, lines: 165..168, bytes: 5750..5846), hits: 0)
+-  runtime IC 172 -> Item 288: Function "getEntranceFee" (location: (source ID: 40, lines: 165..168, bytes: 5750..5846), hits: 0)
+-  runtime IC 667 -> Item 289: Line (location: (source ID: 40, lines: 166..167, bytes: 5818..5839), hits: 0)
+-  runtime IC 667 -> Item 290: Statement (location: (source ID: 40, lines: 166..167, bytes: 5818..5839), hits: 0)
+-  runtime IC 215 -> Item 291: Line (location: (source ID: 40, lines: 169..172, bytes: 5852..5950), hits: 1)
+-  runtime IC 215 -> Item 292: Function "getRaffleState" (location: (source ID: 40, lines: 169..172, bytes: 5852..5950), hits: 1)
+-  runtime IC 707 -> Item 293: Line (location: (source ID: 40, lines: 170..171, bytes: 5924..5943), hits: 1)
+-  runtime IC 707 -> Item 294: Statement (location: (source ID: 40, lines: 170..171, bytes: 5924..5943), hits: 1)
+-  runtime IC 350 -> Item 295: Line (location: (source ID: 40, lines: 173..178, bytes: 5956..6094), hits: 1)
+-  runtime IC 350 -> Item 296: Function "getPlayers" (location: (source ID: 40, lines: 173..178, bytes: 5956..6094), hits: 1)
+-  runtime IC 1828 -> Item 297: Line (location: (source ID: 40, lines: 176..177, bytes: 6056..6087), hits: 1)
+-  runtime IC 1828 -> Item 298: Statement (location: (source ID: 40, lines: 176..177, bytes: 6056..6087), hits: 1)
+
+Anchors for Contract "CreateSubs" (solc 0.8.19, source ID 39):
+-  runtime IC 99 -> Item 90: Line (location: (source ID: 39, lines: 11..19, bytes: 441..788), hits: 0)
+-  runtime IC 99 -> Item 91: Function "createSubscriptionUsingConfig" (location: (source ID: 39, lines: 11..19, bytes: 441..788), hits: 0)
+-  runtime IC 241 -> Item 92: Line (location: (source ID: 39, lines: 12..13, bytes: 526..572), hits: 0)
+-  runtime IC 241 -> Item 93: Statement (location: (source ID: 39, lines: 12..13, bytes: 526..572), hits: 0)
+-  runtime IC 243 -> Item 94: Statement (location: (source ID: 39, lines: 12..13, bytes: 554..572), hits: 0)
+-  runtime IC 289 -> Item 95: Line (location: (source ID: 39, lines: 13..14, bytes: 582..646), hits: 0)
+-  runtime IC 289 -> Item 96: Statement (location: (source ID: 39, lines: 13..14, bytes: 582..646), hits: 0)
+-  runtime IC 413 -> Item 97: Line (location: (source ID: 39, lines: 14..15, bytes: 656..710), hits: 0)
+-  runtime IC 413 -> Item 98: Statement (location: (source ID: 39, lines: 14..15, bytes: 656..710), hits: 0)
+-  runtime IC 415 -> Item 99: Statement (location: (source ID: 39, lines: 14..15, bytes: 676..710), hits: 0)
+-  runtime IC 429 -> Item 100: Line (location: (source ID: 39, lines: 15..16, bytes: 720..750), hits: 0)
+-  runtime IC 429 -> Item 101: Statement (location: (source ID: 39, lines: 15..16, bytes: 720..750), hits: 0)
+-  runtime IC 134 -> Item 102: Line (location: (source ID: 39, lines: 20..34, bytes: 794..1333), hits: 7)
+-  runtime IC 134 -> Item 103: Function "createSubscription" (location: (source ID: 39, lines: 20..34, bytes: 794..1333), hits: 7)
+-  runtime IC 445 -> Item 104: Line (location: (source ID: 39, lines: 23..24, bytes: 904..968), hits: 7)
+-  runtime IC 445 -> Item 105: Statement (location: (source ID: 39, lines: 23..24, bytes: 904..968), hits: 7)
+-  runtime IC 503 -> Item 106: Line (location: (source ID: 39, lines: 24..25, bytes: 978..997), hits: 7)
+-  runtime IC 503 -> Item 107: Statement (location: (source ID: 39, lines: 24..25, bytes: 978..997), hits: 7)
+-  runtime IC 600 -> Item 108: Line (location: (source ID: 39, lines: 25..27, bytes: 1007..1095), hits: 7)
+-  runtime IC 600 -> Item 109: Statement (location: (source ID: 39, lines: 25..27, bytes: 1007..1095), hits: 7)
+-  runtime IC 602 -> Item 110: Statement (location: (source ID: 39, lines: 25..27, bytes: 1023..1095), hits: 7)
+-  runtime IC 741 -> Item 111: Line (location: (source ID: 39, lines: 27..28, bytes: 1105..1123), hits: 7)
+-  runtime IC 741 -> Item 112: Statement (location: (source ID: 39, lines: 27..28, bytes: 1105..1123), hits: 7)
+-  runtime IC 838 -> Item 113: Line (location: (source ID: 39, lines: 28..29, bytes: 1133..1179), hits: 7)
+-  runtime IC 838 -> Item 114: Statement (location: (source ID: 39, lines: 28..29, bytes: 1133..1179), hits: 7)
+-  runtime IC 903 -> Item 115: Line (location: (source ID: 39, lines: 29..32, bytes: 1189..1286), hits: 7)
+-  runtime IC 903 -> Item 116: Statement (location: (source ID: 39, lines: 29..32, bytes: 1189..1286), hits: 7)
+-  runtime IC 939 -> Item 117: Line (location: (source ID: 39, lines: 32..33, bytes: 1296..1326), hits: 7)
+-  runtime IC 939 -> Item 118: Statement (location: (source ID: 39, lines: 32..33, bytes: 1296..1326), hits: 7)
+-  runtime IC 87 -> Item 119: Line (location: (source ID: 39, lines: 35..38, bytes: 1339..1409), hits: 0)
+-  runtime IC 87 -> Item 120: Function "run.0" (location: (source ID: 39, lines: 35..38, bytes: 1339..1409), hits: 0)
+-  runtime IC 224 -> Item 121: Line (location: (source ID: 39, lines: 36..37, bytes: 1371..1402), hits: 0)
+-  runtime IC 224 -> Item 122: Statement (location: (source ID: 39, lines: 36..37, bytes: 1371..1402), hits: 0)
+
+Anchors for Contract "DeployRaffle" (solc 0.8.19, source ID 37):
+-  runtime IC 110 -> Item 0: Line (location: (source ID: 37, lines: 10..13, bytes: 314..369), hits: 0)
+-  runtime IC 110 -> Item 1: Function "run" (location: (source ID: 37, lines: 10..13, bytes: 314..369), hits: 0)
+-  runtime IC 1277 -> Item 2: Line (location: (source ID: 37, lines: 11..12, bytes: 346..362), hits: 0)
+-  runtime IC 1277 -> Item 3: Statement (location: (source ID: 37, lines: 11..12, bytes: 346..362), hits: 0)
+-  runtime IC 75 -> Item 4: Line (location: (source ID: 37, lines: 14..55, bytes: 375..1703), hits: 7)
+-  runtime IC 75 -> Item 5: Function "deployContract" (location: (source ID: 37, lines: 14..55, bytes: 375..1703), hits: 7)
+-  runtime IC 160 -> Item 6: Line (location: (source ID: 37, lines: 15..16, bytes: 449..495), hits: 7)
+-  runtime IC 160 -> Item 7: Statement (location: (source ID: 37, lines: 15..16, bytes: 449..495), hits: 7)
+-  runtime IC 162 -> Item 8: Statement (location: (source ID: 37, lines: 15..16, bytes: 477..495), hits: 7)
+-  runtime IC 208 -> Item 9: Line (location: (source ID: 37, lines: 18..19, bytes: 595..662), hits: 7)
+-  runtime IC 208 -> Item 10: Statement (location: (source ID: 37, lines: 18..19, bytes: 595..662), hits: 7)
+-  runtime IC 210 -> Item 11: Statement (location: (source ID: 37, lines: 18..19, bytes: 638..662), hits: 7)
+-  runtime IC 328 -> Item 12: Line (location: (source ID: 37, lines: 20..21, bytes: 677..695), hits: 7)
+-  runtime IC 328 -> Item 13: Statement (location: (source ID: 37, lines: 20..21, bytes: 677..695), hits: 7)
+-  runtime IC 341 -> Item 14: Branch (branch: 0, path: 0) (location: (source ID: 37, lines: 20..34, bytes: 697..1177), hits: 7)
+-  runtime IC 341 -> Item 15: Line (location: (source ID: 37, lines: 22..23, bytes: 745..785), hits: 7)
+-  runtime IC 341 -> Item 16: Statement (location: (source ID: 37, lines: 22..23, bytes: 745..785), hits: 7)
+-  runtime IC 343 -> Item 17: Statement (location: (source ID: 37, lines: 22..23, bytes: 769..785), hits: 7)
+-  runtime IC 389 -> Item 18: Line (location: (source ID: 37, lines: 23..25, bytes: 799..909), hits: 7)
+-  runtime IC 389 -> Item 19: Statement (location: (source ID: 37, lines: 23..25, bytes: 799..909), hits: 7)
+-  runtime IC 583 -> Item 20: Line (location: (source ID: 37, lines: 27..28, bytes: 948..1006), hits: 7)
+-  runtime IC 583 -> Item 21: Statement (location: (source ID: 37, lines: 27..28, bytes: 948..1006), hits: 7)
+-  runtime IC 585 -> Item 22: Statement (location: (source ID: 37, lines: 27..28, bytes: 984..1006), hits: 7)
+-  runtime IC 631 -> Item 23: Line (location: (source ID: 37, lines: 28..33, bytes: 1020..1166), hits: 7)
+-  runtime IC 631 -> Item 24: Statement (location: (source ID: 37, lines: 28..33, bytes: 1020..1166), hits: 7)
+-  runtime IC 782 -> Item 25: Line (location: (source ID: 37, lines: 35..36, bytes: 1187..1206), hits: 7)
+-  runtime IC 782 -> Item 26: Statement (location: (source ID: 37, lines: 35..36, bytes: 1187..1206), hits: 7)
+-  runtime IC 879 -> Item 27: Line (location: (source ID: 37, lines: 36..44, bytes: 1216..1440), hits: 7)
+-  runtime IC 879 -> Item 28: Statement (location: (source ID: 37, lines: 36..44, bytes: 1216..1440), hits: 7)
+-  runtime IC 881 -> Item 29: Statement (location: (source ID: 37, lines: 36..44, bytes: 1232..1440), hits: 7)
+-  runtime IC 995 -> Item 30: Line (location: (source ID: 37, lines: 44..45, bytes: 1450..1468), hits: 7)
+-  runtime IC 995 -> Item 31: Statement (location: (source ID: 37, lines: 44..45, bytes: 1450..1468), hits: 7)
+-  runtime IC 1092 -> Item 32: Line (location: (source ID: 37, lines: 46..47, bytes: 1479..1522), hits: 7)
+-  runtime IC 1092 -> Item 33: Statement (location: (source ID: 37, lines: 46..47, bytes: 1479..1522), hits: 7)
+-  runtime IC 1094 -> Item 34: Statement (location: (source ID: 37, lines: 46..47, bytes: 1505..1522), hits: 7)
+-  runtime IC 1140 -> Item 35: Line (location: (source ID: 37, lines: 47..52, bytes: 1532..1656), hits: 7)
+-  runtime IC 1140 -> Item 36: Statement (location: (source ID: 37, lines: 47..52, bytes: 1532..1656), hits: 7)
+-  runtime IC 1263 -> Item 37: Line (location: (source ID: 37, lines: 53..54, bytes: 1667..1696), hits: 7)
+-  runtime IC 1263 -> Item 38: Statement (location: (source ID: 37, lines: 53..54, bytes: 1667..1696), hits: 7)
+
